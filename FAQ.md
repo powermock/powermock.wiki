@@ -19,7 +19,7 @@ exception. What's wrong?
      <li>Add the following to your pom.xml file:<br>
          <pre><code>
 &lt;build&gt;<br>
-&lt;plugins&gt;<br>
+ &lt;plugins&gt;<br>
   &lt;plugin&gt;<br>
      &lt;artifactId&gt;maven-surefire-plugin&lt;/artifactId&gt;<br>
      &lt;configuration&gt;<br>
