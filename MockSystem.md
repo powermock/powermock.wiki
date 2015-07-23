@@ -13,8 +13,7 @@ Note: The same technique applies to the Mocktio API extension as well although a
 
 PowerMock 1.2.5 and above supports mocking methods in Java system classes such as those located in java.lang and java.net etc. This works without modifying your JVM or IDE settings! The way to go about mocking these classes are a bit different than usual though. Normally you would prepare the class that contains the static methods (let's call it X) you like to mock but because it's impossible for PowerMock to prepare a system class for testing so another approach has to be taken. So instead of preparing X you prepare the class that calls the static methods in X! Let's look at a simple example:
 
-
-```
+```java
 public class SystemClassUser {
 
 	public String performEncode() throws UnsupportedEncodingException {
@@ -24,7 +23,8 @@ public class SystemClassUser {
 ```
 
 Here we'd like to mock the static method call to `java.net.URLEncoder#encode(..)` which is normally not possible. Since the URLEncoder class is a system class we should prepare the `SystemClassUser` for test since this is the class calling the encode method of the `URLEncoder`. I.e.
-```
+
+```java
 @RunWith(PowerMockRunner.class)
 @PrepareForTest( { SystemClassUser.class })
 public class SystemClassUserTest {
