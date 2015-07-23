@@ -49,7 +49,7 @@ public class StateFormatter {
 If we are to test the `getFormattedState` method in separation we need to create a mock of the `StateHolder` class and be able to expect the call to `stateHolder.getState()`. PowerMock's `createMock` method can be used to create a mock object of any class even though it's final. This means that you can use expectations as usually. A unit test of `getFormattedState` method looks something like this:
 
 ```java
-       @Test
+@Test
 public void testGetFormattedState_actualStateExists() throws Exception {
 	final String expectedState = "state";
 
