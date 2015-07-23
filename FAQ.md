@@ -17,16 +17,17 @@ exception. What's wrong?
      <li>Upgrade to Cobertura 2.4+ or,<br></li>
      <li>Follow the instructions on <a href='http://www.jsfblog.info/2010/02/cobertura-code-coverage-with-maven-and-powermock/'>this blog</a> or,<br></li>
      <li>Add the following to your pom.xml file:<br>
-         <pre><code> &lt;build&gt;<br>
-           &lt;plugins&gt;<br>
-              &lt;plugin&gt;<br>
-                 &lt;artifactId&gt;maven-surefire-plugin&lt;/artifactId&gt;<br>
-                 &lt;configuration&gt;<br>
-                     &lt;forkMode&gt;pertest&lt;/forkMode&gt; <br>
-                 &lt;/configuration&gt;<br>
-               &lt;/plugin&gt;<br>
-              &lt;/plugins&gt;<br>
-           &lt;/build&gt;<br>
+         <pre><code>
+&lt;build&gt;<br>
+&lt;plugins&gt;<br>
+  &lt;plugin&gt;<br>
+     &lt;artifactId&gt;maven-surefire-plugin&lt;/artifactId&gt;<br>
+     &lt;configuration&gt;<br>
+         &lt;forkMode&gt;pertest&lt;/forkMode&gt; <br>
+     &lt;/configuration&gt;<br>
+   &lt;/plugin&gt;<br>
+  &lt;/plugins&gt;<br>
+&lt;/build&gt;<br>
          </code></pre></li>
  </ol></blockquote>
 <li>I get a ClassCastException from DocumentBuilderFactory, SaxParserFactory or other XML related classes<br>
