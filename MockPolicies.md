@@ -10,7 +10,8 @@
 A Mock Policy can be used to make it easier to unit test some code with PowerMock in isolation from a certain framework. A mock policy implementation can for example suppress some methods, suppress static initializers or intercept method calls and change their return value (for example to return a mock object) for a certain framework or set of classes or interfaces. A mock policy can for example be implemented to avoid writing repetitive setup code for your tests. Say that you're using a framework X and that in order for you to test it requires that certain methods should always return a mock implementation. Perhaps some static initializers must be suppressed as well. Instead of copying this code between tests it would be a good idea to write a reusable mock policy.
 
 PowerMock 1.1 provides three mock policies out of the box for mocking slf4j, java common-logging and log4j. Let's pick slf4j as an example and let's say you have a class that looks like this:
-```
+
+```java
 public class Slf4jUser {
 	private static final Logger log = LoggerFactory.getLogger(Slf4jUser.class);
 
@@ -30,7 +31,8 @@ Here we have a problem because the logger gets instantiated in the static initia
 > log4j:ERROR Could not instantiate appender named "R".
 
 To avoid this error message we need to prepare the `org.apache.log4j.Appender` for testing. The full test setup would look like this:
-```
+
+```java
 @RunWith(PowerMockRunner.class)
 @SuppressStaticInitializationFor("org.myapp.Slf4jUser")
 @PrepareForTest( Appender.class)
@@ -46,7 +48,8 @@ public class MyTest {
 }
 ```
 This setup behavior would have to be copied to all test classes dealing with slf4j. Instead you could use the Slf4j mock policy that take care of doing this setup for you. Your test would then look like:
-```
+
+```java
 @RunWith(PowerMockRunner.class)
 @MockPolicy(Slf4jMockPolicy.class)
 public class Slf4jUserTest {
@@ -56,7 +59,8 @@ public class Slf4jUserTest {
 Note that we don't have do any setup at all to mock slf4j, the `Slf4jMockPolicy` takes care of this.
 
 Mock policies can also be chained or nested like this:
-```
+
+```java
 @RunWith(PowerMockRunner.class)
 @MockPolicy({MockPolicyX.class, MockPolicyY.class})
 public class MyTest {
@@ -68,11 +72,13 @@ Note that subsequent mock policies in the chain can override the behavior of the
 
 ### Creating custom mock policies ###
 It's possible to create custom mock policies to deal with similar setup and mock behavior. To do this you need to create a class that implements the [org.powermock.core.spi.PowerMockPolicy](https://github.com/jayway/powermock/blob/master/core/src/main/java/org/powermock/core/spi/PowerMockPolicy.java) interface. It contains two methods:
-```
+
+```java
 void applyClassLoadingPolicy(MockPolicyClassLoadingSettings settings);
 ```
 and
-```
+
+```java
 void applyInterceptionPolicy(MockPolicyInterceptionSettings settings);
 ```
 A mock policy implementation can for example suppress some methods, suppress static initializers or intercept method calls and change their return value (for example to return a mock object). A mock policy implementation must be stateless. The reason why there are two methods for applying settings is that PowerMock needs to know which classes that should be modified by the mock class loader <i>before</i> these classes have loaded. The first method tells PowerMock which classes that should be loaded and then the second is called from the mock class-loader itself. This means you can create mocks for e.g. final and static methods in the `applyInterceptionPolicy` method which would not have been possible otherwise.
@@ -80,7 +86,8 @@ A mock policy implementation can for example suppress some methods, suppress sta
 Since mock policies can be chained subsequent policies can override behavior of a previous policy. To avoid accidental overrides it's recommended _add_ behavior instead of _setting_ behavior since the latter overrides all previous configurations.
 
 Let's clear things up with an example. Imagine that we have a class that looks like this:
-```
+
+```java
 public class Dependency {
 
 	private final DataObject dataObject;
@@ -95,7 +102,8 @@ public class Dependency {
 }
 ```
 Let's say that we'd like to return a custom `DataObject` each time the `getData` method is called, i.e. we want to intercept the call to `getData` and make it return our custom object. To create a reusable mock policy that does exactly this we start by creating a new class called `MyCustomMockPolicy` that implements the `org.powermock.core.spi.PowerMockPolicy` interface. The full code for this can be seen below:
-```
+
+```java
 public class MyCustomMockPolicy implements PowerMockPolicy {
 
 	/**
@@ -111,16 +119,18 @@ public class MyCustomMockPolicy implements PowerMockPolicy {
 	 * custom instance of a {@link DataObject}.
 	 */
 	public void applyInterceptionPolicy(MockPolicyInterceptionSettings settings) {
-		final Method getDataMethod = Whitebox.getMethod(Dependency.class);
+		final Method getDataMethod = Whitebox.getMethod(Dependency.class, "getData");
 		final DataObject dataObject = new DataObject("Policy generated data object");
 		settings.addSubtituteReturnValue(getDataMethod, dataObject);
 	}
 }
 ```
+
 Let's explain it in a bit more detail. Since we want to intercept the `getData()` method call of the `Dependency` class we must prepare it for testing by having the class loaded by the mock class-loader. Thus we tell PowerMock to do so by invoking the `settings.addFullyQualifiedNamesOfClassesToLoadByMockClassloader(..)` method from the `applyClassLoadingPolicy` method by passing in the fully-qualified name of the `Dependency` class. If we like we could pass in a package name here as well if we want all classes from a specific package (and sub-packages) to be loaded by the mock classloader. In the next step we tell PowerMock to do the actual interception. First we get the method that we want to intercept (in this case the getData method) by using `Whitebox.getMethod(..)`. Then we create our custom DataObject that we wish to return and then we instruct PowerMock to return this object by invoking the `settings.addSubtituteReturnValue(..)` method. That's it!
 
 So let's say we have a class that actually uses our dependency that looks like this:
-```
+
+```java
 public class DependencyUser {
 
 	public DataObject getDependencyData() {
@@ -130,7 +140,8 @@ public class DependencyUser {
 ```
 
 If we apply our mock policy to a test of the `DependencyUser` instance the `DataObject` returned by the `Dependency` instance will be the one we created in the `MyCustomMockPolicy#applyInterceptionPolicy(..)` method. Here's a simple test to prove that this really happens:
-```
+
+```java
 @RunWith(PowerMockRunner.class)
 @MockPolicy(MyCustomMockPolicy.class)
 public class DependencyUserTest {
