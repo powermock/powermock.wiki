@@ -4,7 +4,7 @@ Since version 1.4.9 it's possible to bootstrap PowerMock using a Java agent inst
 ## JUnit ##
 To bootstrap the Agent in JUnit you can use the `PowerMockRule` in the `powermock-module-junit4-rule-agent` project. For example:
 
-```
+```java
 @PrepareForTest(X.class);
 public class MyTest {
      @Rule
@@ -16,7 +16,8 @@ public class MyTest {
 ```
 
 In some cases it may be necessary to manually start the agent before the test is being run. You can do that using:
-```
+
+```java
 public class MyTest {
    static {
        PowerMockAgent.initializeIfNeeded();
@@ -30,7 +31,8 @@ It's recommended that you put `powermock-module-junit4-rule-agent` _before_ juni
 
 ## TestNG ##
 To bootstrap the Agent in TestNG you should extend from `PowerMockTestCase` in the `powermock-module-testng-common` project and you need to have the jar file from `powermock-module-testng-agent` in classpath. For example:
-```
+
+```java
 @PrepareForTest(X.class)
 public class SomeTest extends PowerMockTestCase {
     ...
@@ -38,8 +40,9 @@ public class SomeTest extends PowerMockTestCase {
 ```
 
 ## Maven ##
+
 #### JUnit ####
-```
+```xml
 <dependency>
 	<groupId>org.powermock</groupId>
 	<artifactId>powermock-module-junit4-rule-agent</artifactId>
@@ -48,7 +51,7 @@ public class SomeTest extends PowerMockTestCase {
 </dependency>
 ```
 #### TestNG ####
-```
+```xml
 <dependency>
 	<groupId>org.powermock</groupId>
 	<artifactId>powermock-module-testng-agent</artifactId>
@@ -60,7 +63,7 @@ public class SomeTest extends PowerMockTestCase {
 #### Eager loading of the PowerMock Agent in Maven ####
 In some cases (such as mocking final classes) it may be necessary to load the PowerMock agent eagerly in Maven in order for the tests to work in Surefire. If you experience this please add the following to your pom.xml:
 
-```
+```xml
 <build>
         <plugins>
             <plugin>
@@ -89,7 +92,8 @@ You need to download [powermock-java-agent](http://search.maven.org/remoteconten
 
 To load the PowerMock agent eagerly with Eclipse and JUnit you must first go into the _Run Configuration dialog_ and add the following JVM
 parameter:
-```
+
+```bash
 -javaagent: <jarpath>/powermock-module-javaagent-1.6.2.jar
 ```
 
