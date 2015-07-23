@@ -1,7 +1,7 @@
 ## Maven setup for the Mockito API with JUnit up to PowerMock 1.4.5 ##
 Add the following to your pom.xml if you're using JUnit 4.4 or above:
 
-```
+```xml
 <repositories>
    <repository>
       <id>powermock-repo</id>
@@ -27,9 +27,9 @@ Add the following to your pom.xml if you're using JUnit 4.4 or above:
 </dependencies>
 ```
 
-> Add the following to your pom.xml if you're using JUnit 4.0-4.3:
+Add the following to your pom.xml if you're using JUnit 4.0-4.3:
 
-```
+```xml
 <repositories>
    <repository>
       <id>powermock-repo</id>
@@ -55,9 +55,9 @@ Add the following to your pom.xml if you're using JUnit 4.4 or above:
 </dependencies>
 ```
 
-> Add the following to your pom.xml if you're using JUnit 3:
+Add the following to your pom.xml if you're using JUnit 3:
 
-```
+```xml
 <repositories>
    <repository>
       <id>powermock-repo</id>
