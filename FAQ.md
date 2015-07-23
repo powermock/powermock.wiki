@@ -63,7 +63,7 @@ Invalid class loader hierarchy.  You have more than one version of<br>
 'org.apache.commons.logging.Log' visible, which is not allowed.<br>
 </code></pre></blockquote></li></ol>
 
-There are a couple of different solutions to this:<br>
+<blockquote>There are a couple of different solutions to this:<br>
 <ol><li>Upgrade to PowerMock 1.3+<br>
 </li><li>Make use of the @PowerMockIgnore annotation at the class-level of the test. For example if using log4j, use <code>@PowerMockIgnore("org.apache.log4j.*")</code> if using commons logging, use <code>@PowerMockIgnore("org.apache.commons.logging.*")</code>.<br>
 </li><li>Add <code>-Dlog4j.ignoreTCL=true</code> as VM-Arguments to your test-run-configuration.<br>
@@ -105,8 +105,7 @@ public class MyTest {<br>
   ...<br>
 }<br>
 </code></pre>
-</li><li>You could try using the <code>@PrepareEverythingForTest</code> annotation (not recommended).<br>
-</li>
+</li><li>You could try using the <code>@PrepareEverythingForTest</code> annotation (not recommended).<br></li><blockquote>
 <li>Does PowerMock work with TestNG?</li></ol>
 
 Yes, since version 1.3.5 PowerMock does have basic TestNG support.<br>
