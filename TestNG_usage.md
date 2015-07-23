@@ -2,9 +2,9 @@
 Since version 1.3.5 PowerMock has basic support for TestNG. Supported versions are:
 <table>
 <blockquote><tr><th align='left'> <b><u>TestNG</u></b></th><th align='left'><b><u>PowerMock</u></b></th></tr>
-<tr><td>5.13.1+</td><td> </td><td>1.4.5+</td></tr>
-<tr><td>5.12.1</td><td> </td><td>1.3.8 - 1.4</td></tr>
-<tr><td>5.11</td><td> </td><td>1.3.6 & 1.3.7</td></tr>
+<tr><td>5.13.1+</td><td>1.4.5+</td></tr>
+<tr><td>5.12.1</td><td>1.3.8 - 1.4</td></tr>
+<tr><td>5.11</td><td>1.3.6 & 1.3.7</td></tr>
 </table></blockquote>
 
 ## Using PowerMock 1.4.9 and 1.4.10 without Maven ##
@@ -14,7 +14,8 @@ There was a bug in the release process which excluded the PowerMockTestCase from
 Just as with the JUnit runners you need to prepare the classes that are normally not mockable by using the `@PrepareForTest` annotation. A full example using the Mockito API extension:
 
 Class under test:
-```
+
+```java
 public void methodToTest() {
    ..
    final long id = IdGenerator.generateNewId();
@@ -23,7 +24,8 @@ public void methodToTest() {
 ```
 
 The test with TestNG:
-```
+
+```java
 @PrepareForTest(IdGenerator.class)
 public class MyTestClass {
     @Test
@@ -46,12 +48,14 @@ For this to work you need to tell TestNG to use the PowerMock object factory as 
 ## Configure TestNG to use the PowerMock object factory ##
 ### Using suite.xml ###
 In your `suite.xml` add the following in the suite tag:
-```
+
+```java
 object-factory="org.powermock.modules.testng.PowerMockObjectFactory"
 ```
 
 e.g.
-```
+
+```xml
 <suite name="dgf" verbose="10" object-factory="org.powermock.modules.testng.PowerMockObjectFactory">
     <test name="dgf">
         <classes>
@@ -63,7 +67,7 @@ e.g.
 ```
 
 If you're using Maven you may need to point out the file to Surefire:
-```
+```xml
 <plugin>
 	<groupId>org.apache.maven.plugins</groupId>
 	<artifactId>maven-surefire-plugin</artifactId>
@@ -77,7 +81,8 @@ If you're using Maven you may need to point out the file to Surefire:
 
 ### Programmatically ###
 Add a method like this to your test class:
-```
+
+```java
 @ObjectFactory
 public IObjectFactory getObjectFactory() {
     return new org.powermock.modules.testng.PowerMockObjectFactory();
@@ -85,7 +90,8 @@ public IObjectFactory getObjectFactory() {
 ```
 
 or to be on the safe side you can also extend from the `PowerMockTestCase`:
-```
+
+```java
 @PrepareForTest(IdGenerator.class)
 public class MyTestClass extends PowerMockTestCase {
    ...
@@ -96,7 +102,8 @@ For an example of this check out [the example](http://svn.xp-dev.com/svn/Powermo
 
 ### Mock initialization ###
 Be aware that you can only create mocks in non-static "before" and "test" methods when you use PowerMock and TestNG. You cannot create mocks during field initialization. For example the following is not guaranteed to work:
-```
+
+```java
 public class SomeTest extends PowerMockTestCase{
     
     MyClass myClassMock = mock(MyClass.class); // This is not guaranteed to work!
@@ -106,7 +113,7 @@ public class SomeTest extends PowerMockTestCase{
 
 It's also currently not possible to create mocks inside static before methods, e.g.
 
-```
+```java
 @BeforeMethod
 public static void beforeMethod() throws Exception {
 
