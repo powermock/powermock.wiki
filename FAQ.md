@@ -45,6 +45,7 @@ exception. What's wrong?
 </code></pre>
 <blockquote>Solution: Upgrade to PowerMock 1.3+ or use <code>@PowerMockIgnore("javax.persistence.*")</code> at the class-level of your test.<br></blockquote>
 </li>
+
 <li>When running a PowerMock test log4j gives me the following (or something similar) error, what now?<br>
 <pre><code>log4j:ERROR A "org.apache.log4j.xml.DOMConfigurator" object is not<br>
 assignable to a "org.apache.log4j.spi.Configurator" variable.<br>
@@ -105,7 +106,8 @@ public class MyTest {<br>
   ...<br>
 }<br>
 </code></pre>
-</li><li>You could try using the <code>@PrepareEverythingForTest</code> annotation (not recommended).<br></li></blockquote>
+</li><li>You could try using the <code>@PrepareEverythingForTest</code> annotation (not recommended).<br></li></ol></blockquote>
+
 <li>Does PowerMock work with TestNG?</li></ol>
 
 Yes, since version 1.3.5 PowerMock does have basic TestNG support.<br>
