@@ -62,7 +62,7 @@ or<br>
 <pre><code>Caused by: org.apache.commons.logging.LogConfigurationException:<br>
 Invalid class loader hierarchy.  You have more than one version of<br>
 'org.apache.commons.logging.Log' visible, which is not allowed.<br>
-</code></pre></blockquote></li></ol>
+</code></pre></blockquote><br><br>
 
 <blockquote>There are a couple of different solutions to this:<br>
 <ol>
