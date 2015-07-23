@@ -1,13 +1,13 @@
 # Frequently asked questions #
 
 <ol>
-<blockquote><li>PowerMockRunner throws a<br>
+<li>PowerMockRunner throws a<br>
 <pre><code>  java.lang.NoClassDefFoundError: org/junit/internal/runners/BeforeAndAfterRunner<br>
 </code></pre>
 or<br>
 <pre><code>java.lang.SecurityException: class "org.junit.internal.runners.TestClass"'s signer information does not match signer information of other classes in the same package<br>
 </code></pre>
-exception. What's wrong?</blockquote>
+exception. What's wrong?
 
 <blockquote>You're probably using the wrong PowerMockRunner. There's one runner made for JUnit 4.4 and above and a second runner made for JUnit 4.0-4.3 (although the latter also works for some older minor versions of JUnit 4.4). Try switching from the <code>org.powermock.modules.junit4.PowerMockRunner</code> to <code>org.powermock.modules.junit4.legacy.PowerMockRunner</code> or vice versa. Look at the <a href='GettingStarted.md'>getting started</a> guide to see how to configure this in maven.</li></blockquote>
 
