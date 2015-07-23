@@ -1,4 +1,4 @@
-# Using PowerMock with Mockito #
+Using PowerMock with Mockito
 
 # Contents
 1. [Introduction](#introduction)
