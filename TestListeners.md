@@ -14,7 +14,8 @@ PowerMock 1.1 and above has a notion of Test Listeners. Test listeners can be us
 
 
 This test listener implementation let's you use annotations to create mock objects. For example consider the following piece of code:
-```
+
+```java
 @RunWith(PowerMockRunner.class)
 @PowerMockListener(AnnotationEnabler.class)
  public class PersonServiceTest {
@@ -34,7 +35,7 @@ This test listener implementation let's you use annotations to create mock objec
 
 Using the @Mock annotation eliminates the need to setup and tear-down mocks manually which minimizes repetitive test code and makes the test more readable. The AnnotationEnabler works for both the EasyMock and Mockito API's. In the EasyMock version you can also supply the names of the methods that you wish to mock if you want to create a partial mock, for example:
 
-```
+```java
 @RunWith(PowerMockRunner.class)
 @PowerMockListener(AnnotationEnabler.class)
  public class PersonServiceTest {
@@ -57,7 +58,8 @@ In Mockito you simply use `spy(..)` to partially mock a class or instance.
 
 #### FieldDefaulter ####
 This test listener implementation can be used to set the default value for each member-field in a junit test after each test. For many developers it's more or less a standard procedure to create a tearDown method and null out all references when using JUnit (you can read more about this issue [here](http://blogs.atlassian.com/developer/2005/12/reducing_junit_memory_usage.html)). But instead it would be possible to use the FieldDefaulter to accomplish this automatically. As an example let's say you have 5 collaborators that you want to mock in your test and you want to make sure each of them are set to null after each test to allow them to be garbage collected. So instead of doing:
-```
+
+```java
 @RunWith(PowerMockRunner.class)
 public class MyTest {
 	
@@ -81,7 +83,8 @@ public class MyTest {
 }
 ```
 you can use the `FieldDefaulter` test listener to get rid of the tear-down method completely:
-```
+
+```java
 @RunWith(PowerMockRunner.class)
 @PowerMockListener(FieldDefaulter.class)
 public class MyTest {
@@ -95,7 +98,6 @@ public class MyTest {
         ...
 }
 ```
-
 
 ### References ###
   * [AnnotationDemoWithSetupMethodTest](https://github.com/jayway/powermock/blob/master/modules/module-test/easymock/junit4-test/src/test/java/samples/junit4/annotationbased/AnnotationDemoWithSetupMethodTest.java)
