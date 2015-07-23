@@ -113,10 +113,10 @@ public class MyTest {<br>
 <li>You could try using the <code>@PrepareEverythingForTest</code> annotation (not recommended).<br></li>
 </ol></li></blockquote>
 
-<li>Does PowerMock work with TestNG?</li></ol>
+<li>Does PowerMock work with TestNG?<br>
 
-Yes, since version 1.3.5 PowerMock does have basic TestNG support.<br>
-</li>
+<blockquote>Yes, since version 1.3.5 PowerMock does have basic TestNG support.<br></blockquote></li>
+
 <li>Is PowerMock a fork of EasyMock?<br>
 <br>
 No. PowerMock extends other mock frameworks such as EasyMock with powerful capabilities such as static mocking.<br>
