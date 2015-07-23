@@ -23,15 +23,18 @@ JUnit 3 requires a different setup by creating a suite, since test runners are n
 
 
 ## Maven setup ##
+
 ### JUnit
   * [EasyMock JUnit Maven setup](EasyMock_maven)
   * [Mockito JUnit Maven setup](Mockito_maven)
+
 ### TestNG
   * [EasyMock TestNG Maven setup](EasyMock_testng_maven)
   * [Mockito TestNG Maven setup](Mockito_testng_maven)
+
 ## Non maven users ##
 
-**EasyMock**
+### EasyMock
 
 JUnit:
 Download the [EasyMock](http://dl.bintray.com/johanhaleby/generic/powermock-easymock-junit-1.6.2.zip) zip-file with PowerMock and all its dependencies and add those to your project.
@@ -39,7 +42,7 @@ Download the [EasyMock](http://dl.bintray.com/johanhaleby/generic/powermock-easy
 TestNG:
 Download the [EasyMock](http://dl.bintray.com/johanhaleby/generic/powermock-easymock-testng-1.6.2.zip) zip-file with PowerMock and all its dependencies and add those to your project.
 
-**Mockito**
+### Mockito
 
 JUnit:
 Download the [Mockito](http://dl.bintray.com/johanhaleby/generic/powermock-mockito-junit-1.6.2.zip) zip-file with PowerMock and all its dependencies and add those to your project.
