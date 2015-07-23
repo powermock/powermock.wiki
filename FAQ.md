@@ -65,17 +65,19 @@ Invalid class loader hierarchy.  You have more than one version of<br>
 </code></pre></blockquote></li></ol>
 
 <blockquote>There are a couple of different solutions to this:<br>
-<ol><li>Upgrade to PowerMock 1.3+<br>
-</li><li>Make use of the @PowerMockIgnore annotation at the class-level of the test. For example if using log4j, use <code>@PowerMockIgnore("org.apache.log4j.*")</code> if using commons logging, use <code>@PowerMockIgnore("org.apache.commons.logging.*")</code>.<br>
-</li><li>Add <code>-Dlog4j.ignoreTCL=true</code> as VM-Arguments to your test-run-configuration.<br>
-</li><li>If you're using PowerMock 1.1 or above you should use the <code>@MockPolicy</code> annotation and specify a mock policy. For example if you're using slf4j in combination with log4j use <code>@MockPolicy(Slf4jMockPolicy.class)</code> or if you're using Log4j stand-alone use <code>@MockPolicy(Log4jMockPolicy.class)</code>. This is the recommended way. For example:<br>
+<ol>
+  <li>Upgrade to PowerMock 1.3+<br></li>
+  <li>Make use of the @PowerMockIgnore annotation at the class-level of the test. For example if using log4j, use <code>@PowerMockIgnore("org.apache.log4j.*")</code> if using commons logging, use <code>@PowerMockIgnore("org.apache.commons.logging.*")</code>.<br></li>
+  <li>Add <code>-Dlog4j.ignoreTCL=true</code> as VM-Arguments to your test-run-configuration.<br></li>
+  <li>If you're using PowerMock 1.1 or above you should use the <code>@MockPolicy</code> annotation and specify a mock policy. For example if you're using slf4j in combination with log4j use <code>@MockPolicy(Slf4jMockPolicy.class)</code> or if you're using Log4j stand-alone use <code>@MockPolicy(Log4jMockPolicy.class)</code>. This is the recommended way. For example:<br>
 <pre><code>@RunWith(PowerMockRunner.class)<br>
 @MockPolicy(Log4jMockPolicy.class)<br>
 public class MyTest {<br>
 <br>
 }<br>
 </code></pre>
-</li><li>Create a nice mock of the Logger class and set the the Logger field to this instance. If the field is static suppress the static initializer for the class (using the <code>@SuppressStaticInitializerFor</code> annotation) and then set the logger field to the mock you just created. Next prepare the <code>org.apache.log4j.Appender</code> for testing using the @PrepareForTest annotation. For example:<br>
+</li>
+<li>Create a nice mock of the Logger class and set the the Logger field to this instance. If the field is static suppress the static initializer for the class (using the <code>@SuppressStaticInitializerFor</code> annotation) and then set the logger field to the mock you just created. Next prepare the <code>org.apache.log4j.Appender</code> for testing using the @PrepareForTest annotation. For example:<br>
 <pre><code>@RunWith(PowerMockRunner.class)<br>
 @SuppressStaticInitializationFor("org.myapp.MyClassUsingLog4J")<br>
 @PrepareForTest( { Appender.class })<br>
@@ -90,7 +92,8 @@ public class MyTest {<br>
   ...<br>
 }<br>
 </code></pre>
-</li><li>Follow the same procedure as in the previous step but instead of adding the <code>org.apache.log4j.Appender</code> class to the <code>@PrepareForTest</code> annotation you add <code>"org.apache.log4j.LogManager"</code> to the <code>@SuppressStaticInitializerFor</code> annotation. For example:<br>
+</li>
+<li>Follow the same procedure as in the previous step but instead of adding the <code>org.apache.log4j.Appender</code> class to the <code>@PrepareForTest</code> annotation you add <code>"org.apache.log4j.LogManager"</code> to the <code>@SuppressStaticInitializerFor</code> annotation. For example:<br>
 <pre><code>@RunWith(PowerMockRunner.class)<br>
 @SuppressStaticInitializationFor( {<br>
 		"org.myapp.MyClassUsingLog4J",<br>
@@ -106,7 +109,9 @@ public class MyTest {<br>
   ...<br>
 }<br>
 </code></pre>
-</li><li>You could try using the <code>@PrepareEverythingForTest</code> annotation (not recommended).<br></li></ol></blockquote>
+</li>
+<li>You could try using the <code>@PrepareEverythingForTest</code> annotation (not recommended).<br></li>
+</ol></blockquote>
 
 <li>Does PowerMock work with TestNG?</li></ol>
 
