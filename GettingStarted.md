@@ -5,7 +5,7 @@ PowerMock consists of two extension API's. One for EasyMock and one for Mockito.
 
 Write a test like this:
 
-```
+```java
 @RunWith(PowerMockRunner.class)
 @PrepareForTest( { YourClassWithEgStaticMethod.class })
 public class YourTestCase {
@@ -23,12 +23,12 @@ JUnit 3 requires a different setup by creating a suite, since test runners are n
 
 
 ## Maven setup ##
-### JUnit ###
-  * [EasyMock JUnit Maven setup](EasyMock_maven.md)
-  * [Mockito JUnit Maven setup](Mockito_maven.md)
-### TestNG ###
-  * [EasyMock TestNG Maven setup](EasyMock_testng_maven.md)
-  * [Mockito TestNG Maven setup](Mockito_testng_maven.md)
+### JUnit
+  * [EasyMock JUnit Maven setup](EasyMock_maven)
+  * [Mockito JUnit Maven setup](Mockito_maven)
+### TestNG
+  * [EasyMock TestNG Maven setup](EasyMock_testng_maven)
+  * [Mockito TestNG Maven setup](Mockito_testng_maven)
 ## Non maven users ##
 
 **EasyMock**
@@ -52,7 +52,7 @@ Download the [Mockito](http://dl.bintray.com/johanhaleby/generic/powermock-mocki
 You could also download the [EasyMock jar-file](http://dl.bintray.com/johanhaleby/generic/powermock-easymock-1.6.2-full.jar) or [Mockito jar-file](http://dl.bintray.com/johanhaleby/generic/powermock-mockito-1.6.2-full.jar) in a single file and then download the dependencies separately.
 
 ## Need to bootstrap using a JUnit rule? ##
-  * The [PowerMockRule](PowerMockRule.md) makes this happen
+  * The [PowerMockRule](PowerMockRule) makes this happen
 
 ## Java agent based bootstrapping ##
-Use the [PowerMock Java Agent](PowerMockAgent.md) if you're having classloading problems when using PowerMock.
+Use the [PowerMock Java Agent](PowerMockAgent) if you're having classloading problems when using PowerMock.
