@@ -111,7 +111,7 @@ public class MyTest {<br>
 </code></pre>
 </li>
 <li>You could try using the <code>@PrepareEverythingForTest</code> annotation (not recommended).<br></li>
-</ol></blockquote>
+</ol></li></blockquote>
 
 <li>Does PowerMock work with TestNG?</li></ol>
 
