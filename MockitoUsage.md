@@ -4,7 +4,6 @@ Using PowerMock with Mockito
 1. [Introduction](#introduction)
 1. [Supported Versions](#supported-versions)
 1. [Usage](#usage)
-  1. [Note](#note) 
   1. [Mocking static methods](#mocking-static-method)
     1. [Verifying Behavior](#how-to-verify-behavior)
     1. [Argument Matchers](#how-to-use-argument-matchers)
@@ -41,8 +40,6 @@ All usages require `@RunWith(PowerMockRunner.class)` and `@PrepareForTest` annot
 </table>
 
 # Usage
-
-## Note ##
 In the examples below we don't use static imports for the method in the Mockito or PowerMockito API for better understanding of where the methods are located. However we strongly encourage you to statically import the methods in your real test cases for improved readability.
 
 ## Mocking Static Method ##
