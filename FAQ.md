@@ -105,7 +105,7 @@ public class MyTest {<br>
   ...<br>
 }<br>
 </code></pre>
-</li><li>You could try using the <code>@PrepareEverythingForTest</code> annotation (not recommended).<br></li><blockquote>
+</li><li>You could try using the <code>@PrepareEverythingForTest</code> annotation (not recommended).<br></li></li><blockquote>
 <li>Does PowerMock work with TestNG?</li></ol>
 
 Yes, since version 1.3.5 PowerMock does have basic TestNG support.<br>
