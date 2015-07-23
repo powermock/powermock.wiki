@@ -1,20 +1,21 @@
 # Bootstrapping using a JUnit Rule #
 Since version 1.4 it's possible to bootstrap PowerMock using a [JUnit Rule](http://www.infoq.com/news/2009/07/junit-4.7-rules) instead of using the PowerMockRunner and the RunWith annotation. This allows you to use other JUnit runners while still benefiting from PowerMock's functionality. You do this by specifying:
 
-```
-   @PrepareForTest(X.class);
-   public class MyTest {
-        @Rule
-        PowerMockRule rule = new PowerMockRule();
+```java
+@PrepareForTest(X.class);
+public class MyTest {
+    @Rule
+    PowerMockRule rule = new PowerMockRule();
 
-        // Tests goes here
-        ...
-   }
+    // Tests goes here
+    ...
+}
 ```
 
 ## Using PowerMockRule with Maven ##
 You need to depend on these projects:
-```
+
+```xml
 <dependency>
 	<groupId>org.powermock</groupId>
 	<artifactId>powermock-module-junit4-rule</artifactId>
@@ -28,8 +29,10 @@ You need to depend on these projects:
 	<scope>test</scope>
 </dependency>
 ```
+
 where `${powermock.version}` is the version of PowerMock you're currently using. You can also replace `powermock-classloading-xstream` with an Objenesis version:
-```
+
+```xml
 <dependency>
 	<groupId>org.powermock</groupId>
 	<artifactId>powermock-classloading-objenesis</artifactId>
@@ -37,7 +40,8 @@ where `${powermock.version}` is the version of PowerMock you're currently using.
 	<scope>test</scope>
 </dependency>
 ```
-How ever this version is not as stable as the xstream version but it doesn't require any additional dependencies.
+
+However this version is not as stable as the xstream version but it doesn't require any additional dependencies.
 <br>
 <b>Warning:</b> Use version PowerMock 1.4 (or later) since prior to this version the rule didn't actually execute any test methods (but it looked like it did).<br>
 <br>
