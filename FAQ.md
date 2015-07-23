@@ -35,7 +35,7 @@ exception. What's wrong?
 </blockquote></li>
 
 <li>I cannot mock classes in from <code>java.lang</code>, <code>java.net</code>, <code>java.io</code> or other system classes, why?<br>
-<blockquote>This is because they're loaded by Java's bootstrap classloader and cannot be byte-code manipulated by PowerMock's classloader. Since PowerMock 1.2.5 there's a work-around, please have a look at <a href='http://code.google.com/p/powermock/source/browse/trunk/modules/module-test/mockito/junit4/src/test/java/samples/powermockito/junit4/system/SystemClassUserTest.java'>this</a> simple example to see how it's done.<br></blockquote></li>
+<blockquote>This is because they're loaded by Java's bootstrap classloader and cannot be byte-code manipulated by PowerMock's classloader. Since PowerMock 1.2.5 there's a work-around, please have a look at <a href='https://github.com/jayway/powermock/blob/master/modules/module-test/mockito/junit4/src/test/java/samples/powermockito/junit4/system/SystemClassUserTest.java'>this</a> simple example to see how it's done.<br></blockquote></li>
 <li>When mocking Hibernate you get an error similar to:<br>
 <pre><code>java.lang.ClassCastException: org.hibernate.ejb.HibernatePersistence cannot be cast to javax.persistence.spi.PersistenceProvider<br>
     at javax.persistence.Persistence.findAllProviders(Persistence.java:80)<br>
@@ -43,7 +43,7 @@ exception. What's wrong?
     at javax.persistence.Persistence.createEntityManagerFactory(Persistence.java:34)<br>
     ...<br>
 </code></pre>
-Solution: Upgrade to PowerMock 1.3+ or use <code>@PowerMockIgnore("javax.persistence.*")</code> at the class-level of your test.<br>
+<blockquote>Solution: Upgrade to PowerMock 1.3+ or use <code>@PowerMockIgnore("javax.persistence.*")</code> at the class-level of your test.<br></blockquote>
 </li>
 <li>When running a PowerMock test log4j gives me the following (or something similar) error, what now?<br>
 <pre><code>log4j:ERROR A "org.apache.log4j.xml.DOMConfigurator" object is not<br>
