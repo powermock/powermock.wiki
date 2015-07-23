@@ -1,7 +1,7 @@
 ## Maven setup for the Mockito API with JUnit ##
 Add the following to your pom.xml if you're using JUnit 4.4 or above:
 
-```
+```xml
 <properties>
     <powermock.version>1.6.2</powermock.version>
 </properties>
@@ -23,7 +23,7 @@ Add the following to your pom.xml if you're using JUnit 4.4 or above:
 
 Add the following to your pom.xml if you're using JUnit 4.0-4.3:
 
-```
+```xml
 <properties>
     <powermock.version>1.6.2</powermock.version>
 </properties>
@@ -45,7 +45,7 @@ Add the following to your pom.xml if you're using JUnit 4.0-4.3:
 
 Add the following to your pom.xml if you're using JUnit 3:
 
-```
+```xml
 <properties>
     <powermock.version>1.6.2</powermock.version>
 </properties>
@@ -65,4 +65,4 @@ Add the following to your pom.xml if you're using JUnit 3:
 </dependencies>
 ```
 
-If you're looking for the setup for a version prior to PowerMock 1.4.6 you have to look [here](Mockito_maven_legacy.md).
+If you're looking for the setup for a version prior to PowerMock 1.4.6 you have to look [here](Mockito_maven_legacy).
