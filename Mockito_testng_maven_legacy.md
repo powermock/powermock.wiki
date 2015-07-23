@@ -1,7 +1,7 @@
 ## Maven setup for the Mockito API with TestNG for PowerMock up to 1.4.5 ##
 Add the following to your pom.xml
 
-```
+```xml
 <repositories>
    <repository>
       <id>powermock-repo</id>
