@@ -17,7 +17,8 @@ Sometimes you want or even need to suppress the behavior of certain constructors
 
 #### Suppress super class constructors ####
 As an example let's look at a class called `ExampleWithEvilParent`, it's really simple:
-```
+
+```java
 public class ExampleWithEvilParent extends EvilParent {
 
 	private final String message;
@@ -32,7 +33,8 @@ public class ExampleWithEvilParent extends EvilParent {
 }
 ```
 This seems like an easy class to unit test (so easy in fact that you should probably not test it, but let's do it anyway for demonstration purposes). But wait, let's look at what the `EvilParent` class looks like:
-```
+
+```java
 public class EvilParent {
 
 	public EvilParent() {
@@ -41,18 +43,20 @@ public class EvilParent {
 }
 ```
 This parent class tries to load a dll file which will not be present when you run a unit test for the `ExampleWithEvilParent` class. With PowerMock you can just suppress the constructor of the EvilParent so that you can unit test the ExampleWithEvilParent class. This is done by using the `suppress` method of the PowerMock API. In this case we would do:
-```
+
+```java
 suppress(constructor(EvilParent.class));
 ```
+
 You must also prepare the ExampleWithEvilParent for testing (because it is from this class that the constructor of the EvilParent is called). You do this by passing the `ExampleWithEvilParent.class` to the `@PrepareForTest` annotation:
 
-```
+```java
 @PrepareForTest(ExampleWithEvilParent.class)
 ```
 
 The full test looks like this:
 
-```
+```java
 @RunWith(PowerMockRunner.class)
 @PrepareForTest(ExampleWithEvilParent.class)
 public class ExampleWithEvilParentTest {
@@ -67,14 +71,16 @@ public class ExampleWithEvilParentTest {
 }
 ```
 If the super class have several constructors it's possible to tell PowerMock to only suppress a specific one. Let's say you have a class called `ClassWithSeveralConstructors` that has one constructor that takes a `String` and another constructor that takes an `int` as an argument and you only want to suppress the `String` constructor. You can do this using the
-```
+
+```java
 suppress(constructor(ClassWithSeveralConstructors.class, String.class));
 ```
 method.
 
 #### Suppress own constructor ####
 The example above works when suppressing superclass constructors and class under test. Another way to achieve to suppress the constructor under test is to use the `Whitebox.newInstance` method. E.g. if your own code does something in its constructor that makes it difficult to unit test. This instantiates the class without invoking the constructor at all. For example let's say you want to unit-test the following class:
-```
+
+```java
 public class ExampleWithEvilConstructor {
 
 	private final String message;
@@ -90,11 +96,13 @@ public class ExampleWithEvilConstructor {
 }
 ```
 To instantiate this class we make use of the `Whitebox.newInstance` method:
-```
+
+```java
 ExampleWithEvilConstructor tested = Whitebox.newInstance(ExampleWithEvilConstructor.class);
 ```
 The full test looks like this:
-```
+
+```java
 public class ExampleWithEvilConstructorTest {
 
 	@Test
@@ -104,11 +112,12 @@ public class ExampleWithEvilConstructorTest {
 	}
 }
 ```
-Note that you don't need to use the `@RunWith(..)` annotation or pass the class to the `@PrepareForTest` annotation. It doesn't hurt to do so, but it's not necessary. Another important thing to understand is that since the constructor is never executed the `tested.getMessage()` method returns `null`. You can of course change the state of the message field in the tested instance by [bypassing the encapsulation](BypassEncapsulation.md).
+Note that you don't need to use the `@RunWith(..)` annotation or pass the class to the `@PrepareForTest` annotation. It doesn't hurt to do so, but it's not necessary. Another important thing to understand is that since the constructor is never executed the `tested.getMessage()` method returns `null`. You can of course change the state of the message field in the tested instance by [bypassing the encapsulation](BypassEncapsulation).
 
 #### Suppress method ####
 In some cases you simply want to suppress a method and make it return some default value, in other cases you may _need_ to suppress or mock a method because it does something that prevents you from unit-testing your own class. Look at the following made-up example:
-```
+
+```java
 public class ExampleWithEvilMethod {
 
 	private final String message;
@@ -128,11 +137,13 @@ public class ExampleWithEvilMethod {
 }
 ```
 If the `System.loadLibrary("evil.dll")` statement is executed when testing the `getMessage()` method the test will fail. One simple way to avoid this is to simply suppress the `getEvilMessage` method. You do this by using the `suppress(method(..))` method of the PowerMock API, in this case you would do:
-```
+
+```java
 suppress(method(ExampleWithEvilMethod.class, "getEvilMessage"));
 ```
 The full test looks like this:
-```
+
+```java
 @RunWith(PowerMockRunner.class)
 @PrepareForTest(ExampleWithEvilMethod.class)
 public class ExampleWithEvilMethodTest {
@@ -149,7 +160,8 @@ public class ExampleWithEvilMethodTest {
 
 #### Suppress static initializer ####
 Some times a thrid-party class does something in its static initializer (also called static constructor) that prevents you from unit testing your own class. It's also possible that your own class does something in a static initializer which you don't want to happen when you unit test your class. PowerMock can then simply suppress the static initialization of that class. You do this by specifying the `@SuppressStaticInitializationFor` annotation at the class-level or method-level of the test. For example let's say you want to unit-test the following class:
-```
+
+```java
 public class ExampleWithEvilStaticInitializer {
 
 	static {
@@ -168,11 +180,14 @@ public class ExampleWithEvilStaticInitializer {
 }
 ```
 The problem here is that when the ExampleWithEvilStaticInitializer class is loaded the static code block will be executed and the `System.loadLibrary("evil.dll")` will be executed causing the unit test to fail (if the evil.dll cannot be loaded). To suppress this static initializer we do like this:
-```
+
+```java
 @SuppressStaticInitializationFor("org.mycompany.ExampleWithEvilStaticInitializer")
 ```
+
 As you can see we don't pass the `ExampleWithEvilStaticInitializer.class` to the `@SuppressStaticInitializationFor` but instead we give it the fully-qualified name of the class instead. The reason is that if we were to pass `ExampleWithEvilStaticInitializer.class` to the annotation the static initializer would run before the test has even started and thus the test would fail. So when removing a static initializer you have to pass the fully-qualified name to the class instead. The whole test would like like:
-```
+
+```java
 @RunWith(PowerMockRunner.class)
 @SuppressStaticInitializationFor("org.mycompany.ExampleWithEvilStaticInitializer")
 public class ExampleWithEvilStaticInitializerTest {
@@ -188,7 +203,8 @@ public class ExampleWithEvilStaticInitializerTest {
 
 #### Suppress fields ####
 You can also suppress fields using `suppress(..)`. For example let's say you have to following class:
-```
+
+```java
 public class MyClass {
 	private MyObject myObject = new MyObject();
 
@@ -200,7 +216,8 @@ public class MyClass {
 ```
 
 To suppress the `myObject` field above you can do:
-```
+
+```java
 suppress(field(MyClass.class, "myObject"));
 ```
 Invoking the `getMyObject()` will then return `null` for every instance of `MyClass` when it has been prepared for test.
