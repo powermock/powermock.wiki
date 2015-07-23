@@ -1,4 +1,11 @@
 # Using PowerMock with Mockito #
+
+# Contents
+1. [Introduction](#introduction)
+1. [Supported Versions](#supported-versions)
+1. [Important Note](#note)
+1. 
+
 ### Introduction ###
 Basically, PowerMock provides a class called "PowerMockito" for creating mock/object/class and initiating verification, and expectations, everything else you can still use Mockito to setup and verify expectation (e.g. times(), anyInt()).
 
@@ -20,7 +27,7 @@ All usages require `@RunWith(PowerMockRunner.class)` and `@PrepareForTest` annot
 
 # Usage
 
-### Note ##
+### Note ###
 In the examples below we don't use static imports for the method in the Mockito or PowerMockito API for better understanding of where the methods are located. However we strongly encourage you to statically import the methods in your real test cases for improved readability.
 
 ### Mocking Static Method ##
@@ -121,7 +128,7 @@ public class YourTestCase {
 }
 ```
 
-## Partial Mocking ##
+### Partial Mocking ###
 You can use PowerMockito to partially mock a method using PowerMockito.spy. Be careful (the following is taken from the Mockito docs and applies to PowerMockito as well):
 
 Sometimes it's impossible to use the standard `when(..)` method for stubbing spies. Example:
@@ -136,7 +143,7 @@ when(spy.get(0)).thenReturn("foo");
 doReturn("foo").when(spy).get(0);
 ```
 
-## How to verify behavior ##
+### How to verify behavior ###
 
 Just use Mockito.vertify() for standard verification:
 
@@ -144,7 +151,7 @@ Just use Mockito.vertify() for standard verification:
 Mockito.verify(mockObj, times(2)).methodToMock();
 ```
 
-## How to verify private behavior ##
+### How to verify private behavior ###
 Use PowerMockito.verifyPrivate(), e.g.
 
 ```java
@@ -153,7 +160,7 @@ verifyPrivate(tested).invoke("privateMethodName", argument1);
 
 This also works for private static methods.
 
-## How to mock construction of new objects ##
+### How to mock construction of new objects ###
 Use PowerMockito.whenNew, e.g.
 
 ```java
@@ -177,14 +184,14 @@ public class XTest {
 }
 ```
 
-## How to verify construction of new objects ##
+### How to verify construction of new objects ###
 Use PowerMockito.verifyNew, e.g.
 
 ```java
 verifyNew(MyClass.class).withNoArguments();
 ```
 
-## How to use argument matchers ##
+### How to use argument matchers ###
 Mockito matchers are may still applied to a PowerMock mock:
 
 ```java
@@ -192,7 +199,7 @@ Mockito.verify(mockObj).methodToMock(Mockito.anyInt());
 ```
 
 
-## A full example of spying ##
+### A full example of spying ###
 ```java
 @RunWith(PowerMockRunner.class)
 // We prepare PartialMockClass for test because it's final or we need to mock private or static methods
@@ -214,7 +221,7 @@ public class YourTestCase {
 }
 ```
 
-## A full example of partial mocking of a private method ##
+### A full example of partial mocking of a private method ###
 (Available in PowerMock version 1.3.6+)
 
 ```java
@@ -238,5 +245,5 @@ public class YourTestCase {
 }
 ```
 
-## Further information ##
+# Further information #
 Have a look at the [source](https://github.com/jayway/powermock/blob/master/modules/module-test/mockito/junit4/src/test/java/samples/powermockito/junit4) in subversion for examples. Also read the PowerMockito related [blog](http://blog.jayway.com/2009/10/28/untestable-code-with-mockito-and-powermock/) at the [Jayway team blog](http://blog.jayway.com/).
