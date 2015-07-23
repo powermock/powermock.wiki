@@ -1,7 +1,7 @@
 ## Maven setup for the EasyMock API with JUnit for PowerMock up to 1.4.5 ##
 Add the following to your pom.xml if you're using JUnit 4.4 or above:
 
-```
+```xml
 <repositories>
    <repository>
       <id>powermock-repo</id>
@@ -29,7 +29,7 @@ Add the following to your pom.xml if you're using JUnit 4.4 or above:
 
 > Add the following to your pom.xml if you're using JUnit 4.0-4.3:
 
-```
+```xml
 <repositories>
    <repository>
       <id>powermock-repo</id>
@@ -57,7 +57,7 @@ Add the following to your pom.xml if you're using JUnit 4.4 or above:
 
 > Add the following to your pom.xml if you're using JUnit 3:
 
-```
+```xml
 <repositories>
    <repository>
       <id>powermock-repo</id>
