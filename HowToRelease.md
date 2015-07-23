@@ -3,9 +3,11 @@ This is an example of what needs to be done to release PowerMock (version 0.9 is
   1. Use Java 6 to test ObjenesisDeepClonerTest and easymock/junit4-test (some tests have been disabled for Java 8 due to JVM crash or byte-code issues)
   1. Update the changelog.txt and add the date when 0.9 was released to the header.
   1. Switch to JDK 8
-  1. `mvn release:prepare -Prelease -DautoVersionSubmodules=true -DdevelopmentVersion=1.0-SNAPSHOT`
-> > If it fails saying that pom.xml file already exists this is because of a bug in the maven release or SVN tool.
-> > A work-around is to do:
+  1. Run: 
+     ```bash
+     mvn release:prepare -Prelease -DautoVersionSubmodules=true -DdevelopmentVersion=1.0-SNAPSHOT
+     ```
+     If it fails saying that pom.xml file already exists this is because of a bug in the maven release or SVN tool. A work-around is to do:
       1. mvn install -Dmaven.test.skip=true -o
       1. mvn release:prepare -Dresume
   1. Copy the powermock-0.9-full.jar, powermock-0.9-src.zip and powermock-0.9-with-dependencies.zip to a new temp folder.
