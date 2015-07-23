@@ -116,17 +116,13 @@ public class MyTest {<br>
 <li>Does PowerMock work with TestNG?
 <br>
 <blockquote>Yes, since version 1.3.5 PowerMock does have basic TestNG support.<br></blockquote></li>
-
 <li>Is PowerMock a fork of EasyMock?<br>
-<br>
-<blockquote>No. PowerMock extends other mock frameworks such as EasyMock with powerful capabilities such as static mocking.</<blockquote><br>
+<blockquote>No. PowerMock extends other mock frameworks such as EasyMock with powerful capabilities such as static mocking.</<blockquote>
 </li>
 <li>Can you use PowerMock with other frameworks that uses a JUnit runner?<br>
-<br>
-<blockquote>Yes, you can make use of the <a href='http://code.google.com/p/powermock/wiki/PowerMockRule'>PowerMockRule</a>.</blockquote><br>
+<blockquote>Yes, you can make use of the <a href='http://code.google.com/p/powermock/wiki/PowerMockRule'>PowerMockRule</a>.</blockquote>
 </li>
 <li>I'm using the Java Agent and Java 7 run into errors like "Unable to load Java agent", what to do?<br>
-<br>
 <blockquote>You can try the following work-around:<br>
 <pre><code> &lt;plugin&gt;<br>
         &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;<br>
