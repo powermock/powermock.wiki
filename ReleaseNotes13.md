@@ -68,4 +68,4 @@ PowerMock 1.3 is one of biggest releases to date and there's been lots of change
 * Removed the deprecated classes "org.powermock.PowerMock" and "org.powermock.Whitebox"
 
 ## Minor changes ##
-See [change log](http://powermock.googlecode.com/svn/trunk/changelog.txt) for more details
+See [change log](https://raw.githubusercontent.com/jayway/powermock/master/changelog.txt) for more details
