@@ -1,5 +1,6 @@
 * [Getting Started](GettingStarted)
 * [Downloads](Downloads)
+* [Motivation](Motivation)
 * [EasyMock](EasyMock)
   * [Mock Static](MockStatic)
   * [Mock Final](MockFinal)
