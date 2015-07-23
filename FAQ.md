@@ -31,10 +31,11 @@ exception. What's wrong?
          </code></pre></li>
  </ol></blockquote>
 <li>I get a ClassCastException from DocumentBuilderFactory, SaxParserFactory or other XML related classes<br>
-<blockquote>The reason is that the XML framework tries to instantiate classes using reflection and does this from the thread context classloader (PowerMock's classloader) but then tries to assign the created object to a field not loaded by the same classloader. When this happens you need to make use of the @PowerMockIgnore annotation to tell PowerMock to defer the loading of a certain package to the system classloader. What you need to ignore is case specific but usually it's the XML framework or some packages that interact with it. E.g. <code>@PowerMockIgnore({"org.xml.*", "javax.xml.*"})</code>. Another option would be to try to bootstrap using our <a href='PowerMockAgent.md'>Java Agent</a>.<br>
-</blockquote></li><ol><li>I cannot mock classes in from <code>java.lang</code>, <code>java.net</code>, <code>java.io</code> or other system classes, why?<br>
-<blockquote>This is because they're loaded by Java's bootstrap classloader and cannot be byte-code manipulated by PowerMock's classloader. Since PowerMock 1.2.5 there's a work-around, please have a look at <a href='http://code.google.com/p/powermock/source/browse/trunk/modules/module-test/mockito/junit4/src/test/java/samples/powermockito/junit4/system/SystemClassUserTest.java'>this</a> simple example to see how it's done.<br>
-</li>
+<blockquote>The reason is that the XML framework tries to instantiate classes using reflection and does this from the thread context classloader (PowerMock's classloader) but then tries to assign the created object to a field not loaded by the same classloader. When this happens you need to make use of the @PowerMockIgnore annotation to tell PowerMock to defer the loading of a certain package to the system classloader. What you need to ignore is case specific but usually it's the XML framework or some packages that interact with it. E.g. <code>@PowerMockIgnore({"org.xml.*", "javax.xml.*"})</code>. Another option would be to try to bootstrap using our <a href='PowerMockAgent'>Java Agent</a>.<br>
+</blockquote></li>
+
+<li>I cannot mock classes in from <code>java.lang</code>, <code>java.net</code>, <code>java.io</code> or other system classes, why?<br>
+<blockquote>This is because they're loaded by Java's bootstrap classloader and cannot be byte-code manipulated by PowerMock's classloader. Since PowerMock 1.2.5 there's a work-around, please have a look at <a href='http://code.google.com/p/powermock/source/browse/trunk/modules/module-test/mockito/junit4/src/test/java/samples/powermockito/junit4/system/SystemClassUserTest.java'>this</a> simple example to see how it's done.<br></blockquote></li>
 <li>When mocking Hibernate you get an error similar to:<br>
 <pre><code>java.lang.ClassCastException: org.hibernate.ejb.HibernatePersistence cannot be cast to javax.persistence.spi.PersistenceProvider<br>
     at javax.persistence.Persistence.findAllProviders(Persistence.java:80)<br>
