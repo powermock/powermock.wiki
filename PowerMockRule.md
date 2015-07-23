@@ -51,6 +51,4 @@ You need to download <a href='http://repo1.maven.org/maven2/org/powermock/powerm
 <br>
 <h3>References</h3>
 
-Refer to the examples in <a href='https://github.com/jayway/powermock/blob/master/modules/module-test/mockito/junit4-rule-xstream/src/test/java/org/powermock/modules/test/junit4/rule/xstream'>git</a>.<br>
-<br>
-Or check out the Spring Integration Test with PowerMock and Mockito <a href='https://github.com/jayway/powermock/blob/master/examples/spring-mockito'>example</a>.
+Refer to the examples in <a href='https://github.com/jayway/powermock/blob/master/modules/module-test/mockito/junit4-rule-xstream/src/test/java/org/powermock/modules/test/junit4/rule/xstream'>git</a> or check out the Spring Integration Test with PowerMock and Mockito <a href='https://github.com/jayway/powermock/blob/master/examples/spring-mockito'>example</a>.
