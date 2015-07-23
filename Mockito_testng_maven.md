@@ -1,7 +1,7 @@
 ## Maven setup for the Mockito API with TestNG ##
 Add the following to your pom.xml
 
-```
+```xml
 <properties>
     <powermock.version>1.6.2</powermock.version>
 </properties>
@@ -21,4 +21,4 @@ Add the following to your pom.xml
 </dependencies>
 ```
 
-If you're looking for the setup for a version prior to PowerMock 1.4.6 you have to look [here](Mockito_testng_maven_legacy.md).
+If you're looking for the setup for a version prior to PowerMock 1.4.6 you have to look [here](Mockito_testng_maven_legacy).
