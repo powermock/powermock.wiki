@@ -1,40 +1,43 @@
 # Using PowerMock with Mockito #
 ### Introduction ###
-Basically, PowerMock provides a class called "PowerMockito" for creating mock/object/class and initiating verification, and expecations, everything else you can still use Mockito to setup and verify expectation (e.g. times(), anyInt()).
+Basically, PowerMock provides a class called "PowerMockito" for creating mock/object/class and initiating verification, and expectations, everything else you can still use Mockito to setup and verify expectation (e.g. times(), anyInt()).
 
 All usages require `@RunWith(PowerMockRunner.class)` and `@PrepareForTest` annotated at class level.
 
 ### Supported versions ###
 <table>
-<blockquote><tr><th align='left'> <b><u>Mockito</u></b></th><th align='left'><b><u>PowerMock</u></b></th></tr>
-<tr><td>1.10.8+</td><td> </td><td>1.6.2+</td></tr>
-<tr><td>1.9.5-rc1 - 1.9.5</td><td> </td><td>1.5.0 - 1.5.6</td></tr>
-<tr><td>1.9.0-rc1 & 1.9.0</td><td> </td><td>1.4.10 - 1.4.12</td></tr>
-<tr><td>1.8.5</td><td> </td><td>1.3.9 - 1.4.9</td></tr>
-<tr><td>1.8.4</td><td> </td><td>1.3.7 & 1.3.8</td></tr>
-<tr><td>1.8.3</td><td> </td><td>1.3.6</td></tr>
-<tr><td>1.8.1 & 1.8.2</td><td> </td><td>1.3.5</td></tr>
-<tr><td>1.8 </td><td> </td><td>1.3</td></tr>
-<tr><td>1.7 </td><td> </td><td>1.2.5</td></tr>
-</table></blockquote>
+<tr><th align='left'> <b><u>Mockito</u></b></th><th align='left'><b><u>PowerMock</u></b></th></tr>
+<tr><td>1.10.8+</td><td>1.6.2+</td></tr>
+<tr><td>1.9.5-rc1 - 1.9.5</td><td>1.5.0 - 1.5.6</td></tr>
+<tr><td>1.9.0-rc1 & 1.9.0</td><td>1.4.10 - 1.4.12</td></tr>
+<tr><td>1.8.5</td><td>1.3.9 - 1.4.9</td></tr>
+<tr><td>1.8.4</td><td>1.3.7 & 1.3.8</td></tr>
+<tr><td>1.8.3</td><td>1.3.6</td></tr>
+<tr><td>1.8.1 & 1.8.2</td><td>1.3.5</td></tr>
+<tr><td>1.8 </td><td>1.3</td></tr>
+<tr><td>1.7 </td><td>1.2.5</td></tr>
+</table>
 
 ## Note ##
 In the examples below we don't use static imports for the method in the Mockito or PowerMockito API for better understanding of where the methods are located. However we strongly encourage you to statically import the methods in your real test cases for improved readability.
 
 ## Mocking Static Method ##
 How to mock and stub:
-  1. Add `@PrepareForTest` at class level.
-```
-@PrepareForTest(Static.class) // Static.class contains static methods
-```
-  1. Call `PowerMockito.mockStatic()` to mock a static class (use `PowerMockito.spy(class)` to mock a specific method):
-```
-PowerMockito.mockStatic(Static.class);
-```
-  1. Just use Mockito.when() to setup your expectation:
-```
-Mockito.when(Static.firstStaticMethod(param)).thenReturn(value);
-```
+1. Add `@PrepareForTest` at class level.
+  
+  ```java
+  @PrepareForTest(Static.class) // Static.class contains static methods
+  ```
+1. Call `PowerMockito.mockStatic()` to mock a static class (use `PowerMockito.spy(class)` to mock a specific method):
+  
+  ```java
+  PowerMockito.mockStatic(Static.class);
+  ```
+1. Just use Mockito.when() to setup your expectation:
+  
+  ```java
+  Mockito.when(Static.firstStaticMethod(param)).thenReturn(value);
+  ```
 
 Note: If you need to mock classes loaded by the java system/bootstrap classloader (those defined in the java.lang or java.net etc) you need to use [this](MockSystem.md) approach.
 
@@ -43,43 +46,49 @@ Verification of a static method is done in two steps.
   1. First call `PowerMockito.verifyStatic() `to start verifying behavior and then
   1. Call the static method you want to verify.
 For example:
-```
+
+```java
 PowerMockito.verifyStatic(); // 1
 Static.firstStaticMethod(param); // 2
 ```
+
 Important: You need to call `verifyStatic()` per method verification.
 
 ### How to use argument matchers ###
 Mockito matchers are may still applied to a PowerMock mock.  For example, using custom argument matchers per mocked static method:
-```
+
+```java
 PowerMockito.verifyStatic();
 Static.thirdStaticMethod(Mockito.anyInt());
 ```
 
 ### How to verify exact number of calls ###
 You can still use Mockito.VerificationMode (e.g Mockito.times(x)) with `PowerMockito.verifyStatic(Mockito.times(2))`:
-```
+
+```java
 PowerMockito.verifyStatic(Mockito.times(1));
 ```
 
 ### How to stub void static method to throw exception ###
 If not private do:
-```
+
+```java
 PowerMockito.doThrow(new ArrayStoreException("Mock error")).when(StaticService.class);
 StaticService.executeMethod();
 ```
 Note that you can do the same for final classes/methods:
-```
+
+```java
 PowerMockito.doThrow(new ArrayStoreException("Mock error")).when(myFinalMock).myFinalMethod();
 ```
 For private methods use PowerMockito.when, e.g.:
-```
+
+```java
 when(tested, "methodToExpect", argument).thenReturn(myReturnValue);
 ```
 
-
 ### A full example for mocking, stubbing & verifying static method ###
-```
+```java
 @RunWith(PowerMockRunner.class)
 @PrepareForTest(Static.class)
 public class YourTestCase {
@@ -115,7 +124,7 @@ You can use PowerMockito to partially mock a method using PowerMockito.spy. Be c
 
 Sometimes it's impossible to use the standard `when(..)` method for stubbing spies. Example:
 
-```
+```java
 List list = new LinkedList();
 List spy = spy(list);
 //Impossible: real method is called so spy.get(0) throws IndexOutOfBoundsException (the list is yet empty)
@@ -128,25 +137,29 @@ doReturn("foo").when(spy).get(0);
 ## How to verify behavior ##
 
 Just use Mockito.vertify() for standard verification:
-```
+
+```java
 Mockito.verify(mockObj, times(2)).methodToMock();
 ```
 
 ## How to verify private behavior ##
 Use PowerMockito.verifyPrivate(), e.g.
-```
+
+```java
 verifyPrivate(tested).invoke("privateMethodName", argument1);
 ```
+
 This also works for private static methods.
 
 ## How to mock construction of new objects ##
 Use PowerMockito.whenNew, e.g.
-```
+
+```java
 whenNew(MyClass.class).withNoArguments().thenThrow(new IOException("error message"));
 ```
 Note that you must prepare the class _creating_ the new instance of `MyClass` for test, not the `MyClass` itself. E.g. if the class doing `new MyClass()` is called X then you'd have to do `@PrepareForTest(X.class)` in order for `whenNew` to work:
 
-```
+```java
 @RunWith(PowerMockRunner.class)
 @PrepareForTest(X.class)
 public class XTest {
@@ -164,19 +177,21 @@ public class XTest {
 
 ## How to verify construction of new objects ##
 Use PowerMockito.verifyNew, e.g.
-```
+
+```java
 verifyNew(MyClass.class).withNoArguments();
 ```
 
 ## How to use argument matchers ##
 Mockito matchers are may still applied to a PowerMock mock:
-```
+
+```java
 Mockito.verify(mockObj).methodToMock(Mockito.anyInt());  
 ```
 
 
 ## A full example of spying ##
-```
+```java
 @RunWith(PowerMockRunner.class)
 // We prepare PartialMockClass for test because it's final or we need to mock private or static methods
 @PrepareForTest(PartialMockClass.class)
@@ -199,7 +214,8 @@ public class YourTestCase {
 
 ## A full example of partial mocking of a private method ##
 (Available in PowerMock version 1.3.6+)
-```
+
+```java
 @RunWith(PowerMockRunner.class)
 // We prepare PartialMockClass for test because it's final or we need to mock private or static methods
 @PrepareForTest(PartialMockClass.class)
