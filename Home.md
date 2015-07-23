@@ -1,4 +1,4 @@
-![PowerMock](powermock.png)
+![PowerMock](https://github.com/jayway/powermock/raw/master/powermock.png)
 
 * [Getting Started](GettingStarted)
 * [Downloads](Downloads)
