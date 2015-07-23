@@ -12,7 +12,7 @@
 
 Mocking a static method in PowerMock requires the use of the "mockStatic" method in PowerMock. Let's say you have a class, ServiceRegistrator, with a method called registerService that looks like this:
 
-```
+```java
 public long registerService(Object service) {
    final long id = IdGenerator.generateNewId();
    serviceRegistrations.put(id, service);
@@ -21,7 +21,8 @@ public long registerService(Object service) {
 ```
 
 The point of interest here is the static method call to IdGenerator.generateNewId() which we would like to mock. IdGenerator is a helper class that simply generates a new ID for the service. It looks like this:
-```
+
+```java
 public class IdGenerator {
 
    /**
@@ -36,7 +37,8 @@ public class IdGenerator {
 With PowerMock it's possible to expect the call to IdGenerator.generateNewId() just as you would with any other method using EasyMock once you've told PowerMock to prepare the IdGenerator class for testing. You do this by adding an annotation to the class-level of test case. This is simply done be using @PrepareForTest(IdGenerator.class). You also need to tell JUnit to execute the test using PowerMock which is done by using @RunWith(PowerMockRunner.class). Without these two annotations the test will fail.
 
 The actual test is then actually quite simple:
-```
+
+```java
 @Test
 public void testRegisterService() throws Exception {
 	long expectedId = 42;
@@ -67,9 +69,9 @@ public void testRegisterService() throws Exception {
 }
 ```
 
-Note that you can mock static methods in a class even though the class is final. The method can also be final. To mock only specific static methods of a class refer to the [partial mocking](MockPartial.md) section in the documentation.
+Note that you can mock static methods in a class even though the class is final. The method can also be final. To mock only specific static methods of a class refer to the [partial mocking](MockPartial) section in the documentation.
 
-To mock a static method in a system class you need to follow [this](MockSystem.md) approach.
+To mock a static method in a system class you need to follow [this](MockSystem) approach.
 
 ### References ###
   * [ServiceRegistratorTest](http://code.google.com/p/powermock/source/browse/trunk/examples/DocumentationExamples/src/test/java/powermock/examples/staticmocking/ServiceRegistratorTest.java)
