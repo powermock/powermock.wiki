@@ -1,6 +1,4 @@
-# Downloads #
-
-Google no longer accept uploading of new binaries to the Google Code page so the files are now hosted at [Bintray](https://bintray.com/johanhaleby/generic/powermock).
+Files are hosted at [Bintray](https://bintray.com/johanhaleby/generic/powermock).
 
 ## Current direct downloads ##
 | File | Description |
