@@ -18,4 +18,4 @@ Support for Mockito 1.8.3 and EasyMock 2.5.2.
   * Upgraded the EasyMock extension to use EasyMock class extensions 2.5.2
 
 ## Minor changes ##
-See [change log](http://powermock.googlecode.com/svn/trunk/changelog.txt) for more details
+See [change log](https://raw.githubusercontent.com/jayway/powermock/master/changelog.txt) for more details
