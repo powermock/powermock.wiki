@@ -98,7 +98,7 @@ public class MyTestClass extends PowerMockTestCase {
 }
 ```
 
-For an example of this check out [the example](http://svn.xp-dev.com/svn/Powermock-Examples/trunk/powermock-examples/testng/src/test/java/me/scrobble/example/powermock/testng/ObjectFactoryExample.java) made by Adrian Moerchen:
+Here's an [example](http://svn.xp-dev.com/svn/Powermock-Examples/trunk/powermock-examples/testng/src/test/java/me/scrobble/example/powermock/testng/ObjectFactoryExample.java) submitted by Adrian Moerchen:
 
 ```java
 package me.scrobble.example.powermock.testng;
