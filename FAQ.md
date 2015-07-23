@@ -13,24 +13,25 @@ exception. What's wrong?
 
 <li>Cobertura gives me errors or produces strange results when running PowerMock tests in Maven, how do I solve this?<br>
 <blockquote>Either:<br>
-</blockquote><ol><li>Upgrade to Cobertura 2.4+ or,<br>
-</li><li>Follow the instructions on <a href='http://www.jsfblog.info/2010/02/cobertura-code-coverage-with-maven-and-powermock/'>this blog</a> or,<br>
-</li><li>Add the following to your pom.xml file:<br>
-<pre><code> &lt;build&gt;<br>
-  &lt;plugins&gt;<br>
-     &lt;plugin&gt;<br>
-        &lt;artifactId&gt;maven-surefire-plugin&lt;/artifactId&gt;<br>
-        &lt;configuration&gt;<br>
-            &lt;forkMode&gt;pertest&lt;/forkMode&gt; <br>
-        &lt;/configuration&gt;<br>
-      &lt;/plugin&gt;<br>
-     &lt;/plugins&gt;<br>
-  &lt;/build&gt;<br>
-</code></pre>
-</li>
+<ol>
+     <li>Upgrade to Cobertura 2.4+ or,<br></li>
+     <li>Follow the instructions on <a href='http://www.jsfblog.info/2010/02/cobertura-code-coverage-with-maven-and-powermock/'>this blog</a> or,<br></li>
+     <li>Add the following to your pom.xml file:<br>
+         <pre><code> &lt;build&gt;<br>
+           &lt;plugins&gt;<br>
+              &lt;plugin&gt;<br>
+                 &lt;artifactId&gt;maven-surefire-plugin&lt;/artifactId&gt;<br>
+                 &lt;configuration&gt;<br>
+                     &lt;forkMode&gt;pertest&lt;/forkMode&gt; <br>
+                 &lt;/configuration&gt;<br>
+               &lt;/plugin&gt;<br>
+              &lt;/plugins&gt;<br>
+           &lt;/build&gt;<br>
+         </code></pre></li>
+ </ol></blockquote>
 <li>I get a ClassCastException from DocumentBuilderFactory, SaxParserFactory or other XML related classes<br>
 <blockquote>The reason is that the XML framework tries to instantiate classes using reflection and does this from the thread context classloader (PowerMock's classloader) but then tries to assign the created object to a field not loaded by the same classloader. When this happens you need to make use of the @PowerMockIgnore annotation to tell PowerMock to defer the loading of a certain package to the system classloader. What you need to ignore is case specific but usually it's the XML framework or some packages that interact with it. E.g. <code>@PowerMockIgnore({"org.xml.*", "javax.xml.*"})</code>. Another option would be to try to bootstrap using our <a href='PowerMockAgent.md'>Java Agent</a>.<br>
-</blockquote></li></ol><ol><li>I cannot mock classes in from <code>java.lang</code>, <code>java.net</code>, <code>java.io</code> or other system classes, why?<br>
+</blockquote></li><ol><li>I cannot mock classes in from <code>java.lang</code>, <code>java.net</code>, <code>java.io</code> or other system classes, why?<br>
 <blockquote>This is because they're loaded by Java's bootstrap classloader and cannot be byte-code manipulated by PowerMock's classloader. Since PowerMock 1.2.5 there's a work-around, please have a look at <a href='http://code.google.com/p/powermock/source/browse/trunk/modules/module-test/mockito/junit4/src/test/java/samples/powermockito/junit4/system/SystemClassUserTest.java'>this</a> simple example to see how it's done.<br>
 </li>
 <li>When mocking Hibernate you get an error similar to:<br>
