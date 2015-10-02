@@ -54,6 +54,9 @@ Download the [Mockito](http://dl.bintray.com/johanhaleby/generic/powermock-mocki
 
 You could also download the [EasyMock jar-file](http://dl.bintray.com/johanhaleby/generic/powermock-easymock-1.6.3-full.jar) or [Mockito jar-file](http://dl.bintray.com/johanhaleby/generic/powermock-mockito-1.6.3-full.jar) in a single file and then download the dependencies separately.
 
+## Need to combine PowerMock with another JUnit runner?
+  * First try and if that doesn't work then try the [PowerMockRule](PowerMockRule) or [PowerMock Java Agent](PowerMockAgent).
+
 ## Need to bootstrap using a JUnit rule? ##
   * The [PowerMockRule](PowerMockRule) makes this happen
 
