@@ -1,3 +1,4 @@
+* 2015-01-03: PowerMock 1.6.1 has been released with support for JUnit 4.12. See [change log](https://raw.githubusercontent.com/jayway/powermock/master/changelog.txt) for details.
 * 2014-11-29: Johan blogs about the new ability to delegate to other JUnit Runners in PowerMock 1.6.0 at the [Jayway Blog](http://www.jayway.com/2014/11/29/using-another-junit-runner-with-powermock/).
 * 2014-11-27: PowerMock 1.6.0 has been released with support for Mockito 1.10 as well as delegating the [PowerMockRunner to another JUnit Runner](JUnit_Delegating_Runner). Big thanks to Henrik Kaipe for the excellent pull request. See [change log](https://raw.githubusercontent.com/jayway/powermock/master/changelog.txt) for details.
 * 2014-09-04: PowerMock 1.5.6 has been released with bug fixes and improvements. See [change log](https://raw.githubusercontent.com/jayway/powermock/master/changelog.txt) for details.
