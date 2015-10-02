@@ -37,22 +37,22 @@ JUnit 3 requires a different setup by creating a suite, since test runners are n
 ### EasyMock
 
 JUnit:
-Download the [EasyMock](http://dl.bintray.com/johanhaleby/generic/powermock-easymock-junit-1.6.2.zip) zip-file with PowerMock and all its dependencies and add those to your project.
+Download the [EasyMock](http://dl.bintray.com/johanhaleby/generic/powermock-easymock-junit-1.6.3.zip) zip-file with PowerMock and all its dependencies and add those to your project.
 
 TestNG:
-Download the [EasyMock](http://dl.bintray.com/johanhaleby/generic/powermock-easymock-testng-1.6.2.zip) zip-file with PowerMock and all its dependencies and add those to your project.
+Download the [EasyMock](http://dl.bintray.com/johanhaleby/generic/powermock-easymock-testng-1.6.3.zip) zip-file with PowerMock and all its dependencies and add those to your project.
 
 ### Mockito
 
 JUnit:
-Download the [Mockito](http://dl.bintray.com/johanhaleby/generic/powermock-mockito-junit-1.6.2.zip) zip-file with PowerMock and all its dependencies and add those to your project.
+Download the [Mockito](http://dl.bintray.com/johanhaleby/generic/powermock-mockito-junit-1.6.3.zip) zip-file with PowerMock and all its dependencies and add those to your project.
 
 TestNG:
-Download the [Mockito](http://dl.bintray.com/johanhaleby/generic/powermock-mockito-testng-1.6.2.zip) zip-file with PowerMock and all its dependencies and add those to your project.
+Download the [Mockito](http://dl.bintray.com/johanhaleby/generic/powermock-mockito-testng-1.6.3.zip) zip-file with PowerMock and all its dependencies and add those to your project.
 
 **Or**
 
-You could also download the [EasyMock jar-file](http://dl.bintray.com/johanhaleby/generic/powermock-easymock-1.6.2-full.jar) or [Mockito jar-file](http://dl.bintray.com/johanhaleby/generic/powermock-mockito-1.6.2-full.jar) in a single file and then download the dependencies separately.
+You could also download the [EasyMock jar-file](http://dl.bintray.com/johanhaleby/generic/powermock-easymock-1.6.3-full.jar) or [Mockito jar-file](http://dl.bintray.com/johanhaleby/generic/powermock-mockito-1.6.3-full.jar) in a single file and then download the dependencies separately.
 
 ## Need to bootstrap using a JUnit rule? ##
   * The [PowerMockRule](PowerMockRule) makes this happen
