@@ -44,19 +44,19 @@ public class SomeTest extends PowerMockTestCase {
 #### JUnit ####
 ```xml
 <dependency>
-	<groupId>org.powermock</groupId>
-	<artifactId>powermock-module-junit4-rule-agent</artifactId>
-	<version>${powermock.version}</version>
-	<scope>test</scope>
+  <groupId>org.powermock</groupId>
+  <artifactId>powermock-module-junit4-rule-agent</artifactId>
+  <version>${powermock.version}</version>
+  <scope>test</scope>
 </dependency>
 ```
 #### TestNG ####
 ```xml
 <dependency>
-	<groupId>org.powermock</groupId>
-	<artifactId>powermock-module-testng-agent</artifactId>
-	<version>${powermock.version}</version>
-	<scope>test</scope>
+  <groupId>org.powermock</groupId>
+  <artifactId>powermock-module-testng-agent</artifactId>
+  <version>${powermock.version}</version>
+  <scope>test</scope>
 </dependency>
 ```
 
@@ -72,7 +72,7 @@ In some cases (such as mocking final classes) it may be necessary to load the Po
                 <version>2.4</version>
                 <configuration>
                     <argLine>
-                        -javaagent:${settings.localRepository}/org/powermock/powermock-module-javaagent/1.6.3/powermock-module-javaagent-1.6.3.jar
+                        -javaagent:${settings.localRepository}/org/powermock/powermock-module-javaagent/1.6.4/powermock-module-javaagent-1.6.4.jar
                     </argLine>
                     <useSystemClassloader>true</useSystemClassloader>
                 </configuration>
@@ -84,7 +84,7 @@ In some cases (such as mocking final classes) it may be necessary to load the Po
 You can have a look at a working example [here](https://github.com/jayway/powermock/tree/master/modules/module-test/mockito/junit4-agent).
 
 ## Non-Maven users ##
-You need to download [powermock-java-agent](http://search.maven.org/remotecontent?filepath=org/powermock/powermock-module-javaagent/1.6.3/powermock-module-javaagent-1.6.3.jar) ([source](http://search.maven.org/remotecontent?filepath=org/powermock/powermock-module-javaagent/1.6.3/powermock-module-javaagent-1.6.3-sources.jar), [javadoc](http://search.maven.org/remotecontent?filepath=org/powermock/powermock-module-javaagent/1.6.3/powermock-module-javaagent-1.6.3-javadoc.jar)) and either [powermock-module-junit4-rule-agent](http://search.maven.org/remotecontent?filepath=org/powermock/powermock-module-junit4-rule-agent/1.6.3/powermock-module-junit4-rule-agent-1.6.3.jar) ([sources](http://search.maven.org/remotecontent?filepath=org/powermock/powermock-module-junit4-rule-agent/1.6.3/powermock-module-junit4-rule-agent-1.6.3-sources.jar), [javadoc](http://search.maven.org/remotecontent?filepath=org/powermock/powermock-module-junit4-rule-agent/1.6.3/powermock-module-junit4-rule-agent-1.6.3-javadoc.jar)) if using JUnit or [powermock-module-testng-agent](http://search.maven.org/remotecontent?filepath=org/powermock/powermock-module-testng-agent/1.6.3/powermock-module-testng-agent-1.6.3.jar) ([sources](http://search.maven.org/remotecontent?filepath=org/powermock/powermock-module-testng-agent/1.6.3/powermock-module-testng-agent-1.6.3-sources.jar), [javadoc](http://search.maven.org/remotecontent?filepath=org/powermock/powermock-module-testng-agent/1.6.3/powermock-module-testng-agent-1.6.3-javadoc.jar)) if using TestNG.
+You need to download [powermock-java-agent](http://search.maven.org/remotecontent?filepath=org/powermock/powermock-module-javaagent/1.6.4/powermock-module-javaagent-1.6.4.jar) ([source](http://search.maven.org/remotecontent?filepath=org/powermock/powermock-module-javaagent/1.6.4/powermock-module-javaagent-1.6.4-sources.jar), [javadoc](http://search.maven.org/remotecontent?filepath=org/powermock/powermock-module-javaagent/1.6.4/powermock-module-javaagent-1.6.4-javadoc.jar)) and either [powermock-module-junit4-rule-agent](http://search.maven.org/remotecontent?filepath=org/powermock/powermock-module-junit4-rule-agent/1.6.4/powermock-module-junit4-rule-agent-1.6.4.jar) ([sources](http://search.maven.org/remotecontent?filepath=org/powermock/powermock-module-junit4-rule-agent/1.6.4/powermock-module-junit4-rule-agent-1.6.4-sources.jar), [javadoc](http://search.maven.org/remotecontent?filepath=org/powermock/powermock-module-junit4-rule-agent/1.6.4/powermock-module-junit4-rule-agent-1.6.4-javadoc.jar)) if using JUnit or [powermock-module-testng-agent](http://search.maven.org/remotecontent?filepath=org/powermock/powermock-module-testng-agent/1.6.4/powermock-module-testng-agent-1.6.4.jar) ([sources](http://search.maven.org/remotecontent?filepath=org/powermock/powermock-module-testng-agent/1.6.4/powermock-module-testng-agent-1.6.4-sources.jar), [javadoc](http://search.maven.org/remotecontent?filepath=org/powermock/powermock-module-testng-agent/1.6.4/powermock-module-testng-agent-1.6.4-javadoc.jar)) if using TestNG.
 
 ## JUnit ##
 
@@ -94,10 +94,10 @@ To load the PowerMock agent eagerly with Eclipse and JUnit you must first go int
 parameter:
 
 ```bash
--javaagent: <jarpath>/powermock-module-javaagent-1.6.3.jar
+-javaagent: <jarpath>/powermock-module-javaagent-1.6.4.jar
 ```
 
-Next must also make sure to put powermock-module-javaagent-1.6.3.jar
+Next must also make sure to put powermock-module-javaagent-1.6.4.jar
 in the Run Configuration's classpath, _before the
 default classpath_ (this is to ensure the agent loads before junit).
 
