@@ -108,6 +108,6 @@ default classpath_ (this is to ensure the agent loads before junit).
 
 ## References ##
 
-Refer to the subversion examples for  [JUnit](https://github.com/jayway/powermock/tree/master/modules/module-test/mockito/junit4/src/test/java/samples/powermockito/junit4) or [TestNG](https://github.com/jayway/powermock/tree/master/modules/module-test/easymock/testng-agent-test/src/test/java/samples/testng/agent).
+Refer to the examples for [JUnit](https://github.com/jayway/powermock/tree/master/modules/module-test/mockito/junit4/src/test/java/samples/powermockito/junit4) or [TestNG](https://github.com/jayway/powermock/tree/master/modules/module-test/easymock/testng-agent-test/src/test/java/samples/testng/agent).
 
 Or check out the Spring Integration Test with PowerMock and Mockito [example](https://github.com/jayway/powermock/tree/master/examples/spring-mockito-xml-agent).
