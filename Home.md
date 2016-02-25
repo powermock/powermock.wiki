@@ -10,7 +10,9 @@
   * [Mock New](MockConstructor)
   * [Mock Partial](MockPartial)
   * [Replay and verify all](ReplayAllAndVerifyAll)
-* [Mockito](MockitoUsage) ([Legacy](MockitoUsage_Legacy))
+* Mockito
+  * [Mockito 1.8+](MockitoUsage)
+  * [Mockito 1.7)](MockitoUsage_Legacy)
 * Common
   * [Bypass Encapsulation](BypassEncapsulation)
   * [Suppress Unwanted Behavior](SuppressUnwantedBehavior)
