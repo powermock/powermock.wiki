@@ -125,16 +125,21 @@ public class YourTestCase {
         classCallStaticMethodObj.execute();
 
         // Different from Mockito, always use PowerMockito.verifyStatic() first
+        // to start verifying behavior and then
         PowerMockito.verifyStatic(Mockito.times(2));
-        // Use EasyMock-like verification semantic per static method invocation
+        // IMPORTANT:  Call the static method you want to verify
         Static.firstStaticMethod(param);
 
-        // Remember to call verifyStatic() again
+
+        // IMPORTANT: You need to call verifyStatic() per method verification, 
+        // so call verifyStatic() again
         PowerMockito.verifyStatic(); // default times is once
+        // Again call the static method which is being verified 
         Static.secondStaticMethod();
 
         // Again, remember to call verifyStatic()
         PowerMockito.verifyStatic(Mockito.never());
+        // And again call the static method. 
         Static.thirdStaticMethod();
     }
 }
