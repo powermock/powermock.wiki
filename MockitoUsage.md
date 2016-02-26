@@ -125,7 +125,7 @@ public class YourTestCase {
         classCallStaticMethodObj.execute();
 
         // Different from Mockito, always use PowerMockito.verifyStatic() first
-        // to start verifying behavior and then
+        // to start verifying behavior
         PowerMockito.verifyStatic(Mockito.times(2));
         // IMPORTANT:  Call the static method you want to verify
         Static.firstStaticMethod(param);
