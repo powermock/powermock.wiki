@@ -23,5 +23,3 @@ Add the following to your pom.xml
    </dependency>  
 </dependencies>
 ```
-
-If you're looking for the setup for a version prior to PowerMock 1.4.6 you have to look [here](Mockito_testng_maven_legacy).
