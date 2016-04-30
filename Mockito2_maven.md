@@ -1,0 +1,68 @@
+## Maven setup for the Mockito2 API with JUnit ##
+Add the following to your pom.xml if you're using JUnit 4.4 or above:
+
+```xml
+<properties>
+    <powermock.version>1.6.5</powermock.version>
+</properties>
+<dependencies>
+   <dependency>
+      <groupId>org.powermock</groupId>
+      <artifactId>powermock-module-junit4</artifactId>
+      <version>${powermock.version}</version>
+      <scope>test</scope>
+   </dependency>
+   <dependency>
+      <groupId>org.powermock</groupId>
+      <artifactId>powermock-api-mockito2</artifactId>
+      <version>${powermock.version}</version>
+      <scope>test</scope>
+   </dependency>
+</dependencies>
+```
+
+Add the following to your pom.xml if you're using JUnit 4.0-4.3:
+
+```xml
+<properties>
+    <powermock.version>1.6.5</powermock.version>
+</properties>
+<dependencies>
+   <dependency>
+      <groupId>org.powermock</groupId>
+      <artifactId>powermock-module-junit4-legacy</artifactId>
+      <version>${powermock.version}</version>
+      <scope>test</scope>
+   </dependency>
+   <dependency>
+      <groupId>org.powermock</groupId>
+      <artifactId>powermock-api-mockito2</artifactId>
+      <version>${powermock.version}</version>
+      <scope>test</scope>
+   </dependency>
+</dependencies>
+```
+
+Add the following to your pom.xml if you're using JUnit 3:
+
+```xml
+<properties>
+    <powermock.version>1.6.5</powermock.version>
+</properties>
+<dependencies>
+   <dependency>
+      <groupId>org.powermock</groupId>
+      <artifactId>powermock-module-junit3</artifactId>
+      <version>${powermock.version}</version>
+      <scope>test</scope>
+   </dependency>
+   <dependency>
+      <groupId>org.powermock</groupId>
+      <artifactId>powermock-api-mockito2</artifactId>
+      <version>${powermock.version}</version>
+      <scope>test</scope>
+   </dependency>
+</dependencies>
+```
+
+If you're looking for the setup for a version prior to PowerMock 1.4.6 you have to look [here](Mockito_maven_legacy).
