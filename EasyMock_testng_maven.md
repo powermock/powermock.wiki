@@ -3,7 +3,7 @@ Add the following to your pom.xml
 
 ```xml
 <properties>
-    <powermock.version>1.6.4</powermock.version>
+    <powermock.version>1.6.5</powermock.version>
 </properties>
 <dependencies>
    <dependency>
