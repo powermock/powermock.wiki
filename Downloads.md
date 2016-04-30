@@ -3,12 +3,16 @@ Files are hosted at [Bintray](https://bintray.com/johanhaleby/generic/powermock)
 ## Current direct downloads ##
 | File | Description |
 |:-----|:------------|
-| [powermock-easymock-junit-1.6.3.zip](http://dl.bintray.com/johanhaleby/generic/powermock-easymock-junit-1.6.3.zip)  | PowerMock 1.6.3 with EasyMock and JUnit including dependencies |
-| [powermock-easymock-testng-1.6.3.zip](http://dl.bintray.com/johanhaleby/generic/powermock-easymock-testng-1.6.3.zip)  | PowerMock 1.6.3 with EasyMock and TestNG including dependencies |
-| [powermock-mockito-junit-1.6.3.zip](http://dl.bintray.com/johanhaleby/generic/powermock-mockito-junit-1.6.3.zip)  | PowerMock 1.6.3 with Mockito and JUnit including dependencies |
-| [powermock-mockito-testng-1.6.3.zip](http://dl.bintray.com/johanhaleby/generic/powermock-mockito-testng-1.6.3.zip)  | 	PowerMock 1.6.3 with Mockito and TestNG including dependencies |
-| [powermock-easymock-1.6.3-full.jar](http://dl.bintray.com/johanhaleby/generic/powermock-easymock-1.6.3-full.jar)  |	PowerMock 1.6.3 with EasyMock API extension (including source but excluding dependencies)  |
-| [powermock-mockito-1.6.3-full.jar](http://dl.bintray.com/johanhaleby/generic/powermock-mockito-1.6.3-full.jar)  |	PowerMock 1.6.3 with Mockito API extension (including source but excluding dependencies)  |
+| [powermock-easymock-junit-1.6.5.zip](http://dl.bintray.com/johanhaleby/generic/powermock-easymock-junit-1.6.5.zip)  | PowerMock 1.6.5 with EasyMock and JUnit including dependencies |
+| [powermock-easymock-testng-1.6.5.zip](http://dl.bintray.com/johanhaleby/generic/powermock-easymock-testng-1.6.5.zip)  | PowerMock 1.6.5 with EasyMock and TestNG including dependencies |
+| [powermock-mockito-junit-1.6.5.zip](http://dl.bintray.com/johanhaleby/generic/powermock-mockito-junit-1.6.5.zip)  | PowerMock 1.6.5 with Mockito and JUnit including dependencies |
+| [powermock-mockito-testng-1.6.5.zip](http://dl.bintray.com/johanhaleby/generic/powermock-mockito-testng-1.6.5.zip)  | 	PowerMock 1.6.5 with Mockito and TestNG including dependencies |
+| [powermock-mockito2-junit-1.6.5.zip](http://dl.bintray.com/johanhaleby/generic/powermock-mockito2-junit-1.6.5.zip)  | PowerMock 1.6.5 with Mockito2 and JUnit including dependencies |
+| [powermock-mockito2-testng-1.6.5.zip](http://dl.bintray.com/johanhaleby/generic/powermock-mockito2-testng-1.6.5.zip)  | 	PowerMock 1.6.5 with Mockito2 and TestNG including dependencies |
+| [powermock-easymock-1.6.5-full.jar](http://dl.bintray.com/johanhaleby/generic/powermock-easymock-1.6.5-full.jar)  |	PowerMock 1.6.5 with EasyMock API extension (including source but excluding dependencies)  |
+| [powermock-mockito-1.6.5-full.jar](http://dl.bintray.com/johanhaleby/generic/powermock-mockito-1.6.5-full.jar)  |	PowerMock 1.6.5 with Mockito API extension (including source but excluding dependencies)  |
+| [powermock-mockito2-1.6.5-full.jar](http://dl.bintray.com/johanhaleby/generic/powermock-mockito2-1.6.5-full.jar)  |	PowerMock 1.6.5 with Mockito2 API extension (including source but excluding dependencies)  |
+
 
 ## Legacy versions ##
 If you're looking for legacy versions of PowerMock (version 1.5.3 and below) have a look in the old  <a href='https://code.google.com/p/powermock/downloads/list?can=1&q=&colspec=Filename+Summary+Uploaded+ReleaseDate+Size+DownloadCount'>download page</a>.
