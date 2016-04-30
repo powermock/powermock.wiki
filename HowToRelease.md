@@ -7,7 +7,7 @@ This is an example of what needs to be done to release PowerMock (version 0.9 is
      If it fails saying that pom.xml file already exists this is because of a bug in the maven release or SVN tool. A work-around is to do:
       1. mvn install -Dmaven.test.skip=true -o
       1. mvn release:prepare -Dresume
-  1. mvn release:perform
+  1. mvn release:perform -Prelease,acceptance
   1. Create the download binaries
       1. Copy the generated release jar/zip files to a temporary folder
       1. Since mockito2 is not generated automatically (since profile mockito and mockito2 clashes) reset git to the hash of the released version and then go into the release folder run `mvn clean install -Prelease,mockito2` to generate the binaries for mockito2. Copy these to the temporary folder.
