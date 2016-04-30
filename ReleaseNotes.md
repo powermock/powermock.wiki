@@ -1,6 +1,6 @@
 # Menu
 
-* [Release Notes 1.6.5](ReleaseNotes165)
+* [Release Notes 1.6.5](Release-Notes-1.6.5)
 * [Release Notes 1.4.5](ReleaseNotes145)
 * [Release Notes 1.3.7](ReleaseNotes137)
 * [Release Notes 1.3.6](ReleaseNotes136)
