@@ -27,10 +27,12 @@ JUnit 3 requires a different setup by creating a suite, since test runners are n
 ### JUnit
   * [EasyMock JUnit Maven setup](EasyMock_maven)
   * [Mockito JUnit Maven setup](Mockito_maven)
+  * [Mockito2 JUnit Maven setup](Mockito2_maven)
 
 ### TestNG
   * [EasyMock TestNG Maven setup](EasyMock_testng_maven)
   * [Mockito TestNG Maven setup](Mockito_testng_maven)
+  * [Mockito2 TestNG Maven setup](Mockito2_testng_maven)
 
 ## Non maven users ##
 
