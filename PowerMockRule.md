@@ -46,8 +46,8 @@ However this version is not as stable as the xstream version but it doesn't requ
 <b>Warning:</b> Use version PowerMock 1.4 (or later) since prior to this version the rule didn't actually execute any test methods (but it looked like it did).<br>
 <br>
 <h2>Using PowerMockRule without Maven</h2>
-You need to download <a href='http://repo1.maven.org/maven2/org/powermock/powermock-module-junit4-rule/1.6.4/powermock-module-junit4-rule-1.6.4.jar'>powermock-module-junit4-rule</a>, <a href='http://repo1.maven.org/maven2/org/powermock/powermock-classloading-base/1.6.4/powermock-classloading-base-1.6.4.jar'>powermock-classloading-base</a> and one of<br>
-<a href='http://repo1.maven.org/maven2/org/powermock/powermock-classloading-xstream/1.6.4/powermock-classloading-xstream-1.6.4.jar'>powermock-classloading-xstream</a> or <a href='http://repo1.maven.org/maven2/org/powermock/powermock-classloading-objenesis/1.6.4/powermock-classloading-objenesis-1.6.4.jar'>powermock-classloading-objenesis</a> and put it in your classpath.<br>
+You need to download <a href='http://repo1.maven.org/maven2/org/powermock/powermock-module-junit4-rule/1.6.5/powermock-module-junit4-rule-1.6.5.jar'>powermock-module-junit4-rule</a>, <a href='http://repo1.maven.org/maven2/org/powermock/powermock-classloading-base/1.6.5/powermock-classloading-base-1.6.5.jar'>powermock-classloading-base</a> and one of<br>
+<a href='http://repo1.maven.org/maven2/org/powermock/powermock-classloading-xstream/1.6.5/powermock-classloading-xstream-1.6.5.jar'>powermock-classloading-xstream</a> or <a href='http://repo1.maven.org/maven2/org/powermock/powermock-classloading-objenesis/1.6.5/powermock-classloading-objenesis-1.6.5.jar'>powermock-classloading-objenesis</a> and put it in your classpath.<br>
 <br>
 <h3>References</h3>
 
