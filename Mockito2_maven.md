@@ -1,4 +1,7 @@
 ## Maven setup for the Mockito2 API with JUnit ##
+
+*Note that Mockito2 support is currently expermimental*
+
 Add the following to your pom.xml if you're using JUnit 4.4 or above:
 
 ```xml
