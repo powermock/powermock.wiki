@@ -1,4 +1,4 @@
-# Release Notes for PowerMock 1.4.5 #
+# Release Notes for PowerMock 1.6.5 #
 
 ## Highlights ##
   * We have a new core committer [Arthur Zagretdinov](https://github.com/thekingnothing), big welcome!
