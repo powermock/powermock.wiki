@@ -67,5 +67,3 @@ Add the following to your pom.xml if you're using JUnit 3:
    </dependency>
 </dependencies>
 ```
-
-If you're looking for the setup for a version prior to PowerMock 1.4.6 you have to look [here](Mockito_maven_legacy).
