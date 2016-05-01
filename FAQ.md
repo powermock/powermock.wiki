@@ -134,4 +134,20 @@ public class MyTest {<br>
 &lt;/plugin&gt; <br>
 </code></pre>
 </blockquote></li>
+<li>I have upgraded to release 1.6.5 and PowerMock has started throwing exception: 
+<pre><code>Extension API internal error: org.powermock.api.extension.reporter.MockingFrameworkReporterFactoryImpl could not be located in classpath.</code></pre>. 
+<br>
+<blockquote>
+If you use Maven, please add the following to your pom.xml
+<pre><code>
+   &lt;dependency>
+            &lt;groupId&gt;org.powermock&lt;/groupId&gt;
+            &lt;artifactId&gt;powermock-api-mockito-common&lt;/artifactId&gt;
+            &lt;version&gt;1.6.5&lt;/version&gt;
+   &lt;/dependency>
+</code></pre>
+<br/>
+If you download full jar, then, please, download one more <a href="http://central.maven.org/maven2/org/powermock/powermock-api-mockito-common/1.6.5/powermock-api-mockito-common-1.6.5.jar">jar</a> from Maven Central Repository and add it to your classpath.
+</blockquote>
+</li>
 </ol>
