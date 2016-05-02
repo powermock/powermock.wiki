@@ -1,5 +1,8 @@
 Files are hosted at [Bintray](https://bintray.com/johanhaleby/generic/powermock).
 
+## Note if using 1.6.5 with Mockito ##
+The was a problem with the release process which didn't include the files in the `powermock-api-mockito-common` module. So if downloading any of the mockito zip files below make sure to also [download this file](http://central.maven.org/maven2/org/powermock/powermock-api-mockito-common/1.6.5/powermock-api-mockito-common-1.6.5.jar) and put it in your classpath.
+
 ## Current direct downloads ##
 | File | Description |
 |:-----|:------------|
