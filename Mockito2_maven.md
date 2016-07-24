@@ -2,6 +2,8 @@
 
 **Note that Mockito2 support is currently experimental**
 
+Mockito 2 is in beta stage and very quickly changing, so we cannot guarantee that PowerMock will work with any version of Mockito higher than 2.0.42-beta.
+
 Add the following to your pom.xml if you're using JUnit 4.4 or above:
 
 ```xml

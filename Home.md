@@ -11,6 +11,7 @@
   * [Mock Partial](MockPartial)
   * [Replay and verify all](ReplayAllAndVerifyAll)
 * Mockito
+  * [Mockito 2.0](Mockito2_maven.md)
   * [Mockito 1.8+](MockitoUsage)
   * [Mockito 1.7](MockitoUsage_Legacy)
 * Common

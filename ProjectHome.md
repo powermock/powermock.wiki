@@ -37,6 +37,7 @@ Please note that PowerMock is mainly intended for people with expert knowledge i
   1. [Test listeners](TestListeners.md)
   1. More to come...
 ### Mockito extension ###
+  1. [Mockito 2.0](Mockito2_maven.md) usage (requires PowerMock 1.6.5)
   1. [Mockito 1.8+](MockitoUsage13.md) usage (requires PowerMock 1.3+)
   1. [Mockito 1.7](MockitoUsage.md) usage (requires PowerMock 1.2.5)
 ### Common ###
