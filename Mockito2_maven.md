@@ -2,7 +2,7 @@
 
 **Note that Mockito2 support is currently experimental**
 
-Mockito 2 is in beta stage and very quickly changing, so we cannot guarantee that PowerMock will work with any version of Mockito higher than 2.0.42-beta.
+Mockito 2 has a lot of changes and one of major change it's that Mockito uses ByteBuddy instead Cglib for creating proxies. PowerMock still uses Cglib. Another issue that PowerMock uses internal classes which have been changed. PowerMOck team was trying to support Mockito 2 and manage all changes, but right now PowerMock works only with Mockito 2.0.42-beta.
 
 Add the following to your pom.xml if you're using JUnit 4.4 or above:
 
