@@ -14,6 +14,7 @@
   * [Mockito 2.0](Mockito2_maven)
   * [Mockito 1.8+](MockitoUsage)
   * [Mockito 1.7](MockitoUsage_Legacy)
+* [Robolectric](Robolectric)
 * Common
   * [Bypass Encapsulation](BypassEncapsulation)
   * [Suppress Unwanted Behavior](SuppressUnwantedBehavior)
