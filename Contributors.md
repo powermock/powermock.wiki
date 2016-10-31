@@ -1,7 +1,7 @@
 # Main Contributors
 
 * [Johan Haleby](https://github.com/johanhaleby) — founder of PowerMock.
-* [Jan Kronquist](https://github.com/jankronquist) — so-founder of PowerMock.
+* [Jan Kronquist](https://github.com/jankronquist) — co-founder of PowerMock.
 * [Arthur Zagretdinov](https://github.com/thekingnothing) — current maintainer of PowerMock.
 
 # Contributors
