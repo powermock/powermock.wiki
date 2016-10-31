@@ -31,3 +31,4 @@
 * [Release Notes](ReleaseNotes)
 * [FAQ](FAQ)
 * [Support](http://groups.google.com/group/powermock)
+* [Contributors](Contributors)
