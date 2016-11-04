@@ -1,5 +1,6 @@
 # Menu
 
+* [Release Notes 1.6.6](Release-Notes-PowerMock-1.6.6)
 * [Release Notes 1.6.5](Release-Notes-PowerMock-1.6.5)
 * [Release Notes 1.4.5](ReleaseNotes145)
 * [Release Notes 1.3.7](ReleaseNotes137)
