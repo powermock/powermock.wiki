@@ -2,13 +2,13 @@
 
 **Note that Mockito2 support is currently experimental**
 
-Mockito 2 is in beta stage and very quickly changing, so we cannot guarantee that PowerMock will work with any version of Mockito higher than 2.0.42-beta.
+Mockito 2 is in beta stage and is changing very quickly, thus we cannot guarantee that PowerMock will work with any other version of Mockito other than 2.0.42-beta.
 
 Add the following to your pom.xml
 
 ```xml
 <properties>
-    <powermock.version>1.6.5</powermock.version>
+    <powermock.version>1.6.6</powermock.version>
 </properties>
 <dependencies>
    <dependency>
