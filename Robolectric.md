@@ -1,2 +1,2 @@
 # Using PowerMock with Robolectric 
-Information about using PowerMock with Robolectric you may find [here](https://github.com/robolectric/robolectric/wiki/Using-PowerMock)
+You can get information about using PowerMock with Robolectric [here](https://github.com/robolectric/robolectric/wiki/Using-PowerMock)
