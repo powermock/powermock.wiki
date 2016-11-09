@@ -1,7 +1,7 @@
 # Release Notes for PowerMock 1.6.6 #
 
 ## Highlights ##
-  * PowerMock disables EclEmma code coverage (issue [422](https://github.com/jayway/powermock/issues/422))
+  * PowerMock can work with JaCoCo offline instrumenting to get code coverage.
   * Jacoco offline instrumentation incompatibility with powermock byte-code manipulation when using `@SuppressStaticInitializationFor` (issue [645](https://github.com/jayway/powermock/issues/645))
   * Fixed "TooManyActualInvocations when class is prepared for test" (issue [656](https://github.com/jayway/powermock/issues/656))
   * Fixed `ClassNotFoundException` when loading cglib enhanced classes created by Spring (issue [695](https://github.com/jayway/powermock/issues/695))
