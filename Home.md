@@ -3,6 +3,12 @@
 * [Getting Started](GettingStarted)
 * [Downloads](Downloads)
 * [Motivation](Motivation)
+* Common
+  * [Bypass Encapsulation](BypassEncapsulation)
+  * [Suppress Unwanted Behavior](SuppressUnwantedBehavior)
+  * [Test Listeners](TestListeners)
+  * [Mock Policies](MockPolicies)
+  * [Mock system classes](MockSystem)
 * [EasyMock](EasyMock)
   * [Mock Static](MockStatic)
   * [Mock Final](MockFinal)
@@ -15,13 +21,8 @@
   * [Mockito 1.8+](MockitoUsage)
   * [Mockito 1.7](MockitoUsage_Legacy)
 * [Robolectric](Robolectric)
-* Common
-  * [Bypass Encapsulation](BypassEncapsulation)
-  * [Suppress Unwanted Behavior](SuppressUnwantedBehavior)
-  * [Test Listeners](TestListeners)
-  * [Mock Policies](MockPolicies)
-  * [Mock system classes](MockSystem)
 * [TestNG](TestNG_usage)
+* [Code coverage with Jacoco](Jacoco)
 * [Delegate to another JUnit Runner](JUnit_Delegating_Runner)
 * [Tutorial](PowerMock_tutorial)
 * Experimental
