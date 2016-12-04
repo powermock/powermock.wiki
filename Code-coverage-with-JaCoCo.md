@@ -13,5 +13,7 @@ We are going to replace Javassist with ByteBuddy (#727) and it should help to re
 
 Second way to get code coverage with JaCoCo - use [offline Instrumentation](http://www.eclemma.org/jacoco/trunk/doc/offline.html). In this case an instrumented class is stored on disk and can be read with Javassist. Disadvantage of this approach it's that you have to change build process and code coverage can be collected only running test from build tool ([example for maven](http://www.eclemma.org/jacoco/trunk/doc/examples/build/pom-offline.xml)). 
 
-You may find example of using PowerMock with JaCoCo Offline Instrumentation in our repository with examples: [jacoco-offline example](https://github.com/powermock/powermock-examples-maven/tree/master/jacoco-offline).
+JaCoCo Offline Instrumentation works only with PowerMock version 1.6.6 and upper. 
+
+You may find example of using PowerMock with JaCoCo Offline Instrumentation and Maven in our repository: [jacoco-offline example](https://github.com/powermock/powermock-examples-maven/tree/master/jacoco-offline). 
 
