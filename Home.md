@@ -22,7 +22,7 @@
   * [Mockito 1.7](MockitoUsage_Legacy)
 * [Robolectric](Robolectric)
 * [TestNG](TestNG_usage)
-* [Code coverage with JaCoCo](JaCoCo)
+* [Code coverage with JaCoCo](Code-coverage-with-JaCoCo)
 * [Delegate to another JUnit Runner](JUnit_Delegating_Runner)
 * [Tutorial](PowerMock_tutorial)
 * Experimental
