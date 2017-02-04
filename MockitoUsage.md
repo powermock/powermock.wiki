@@ -28,6 +28,7 @@ All usages require `@RunWith(PowerMockRunner.class)` and `@PrepareForTest` annot
 ### Supported versions ###
 <table>
 <tr><th align='left'> <b><u>Mockito</u></b></th><th align='left'><b><u>PowerMock</u></b></th></tr>
+<tr><td>2.4.0</td><td>1.7.0RC2</td></tr>
 <tr><td>2.0.0-beta - 2.0.42-beta</td><td>1.6.5+</td></tr>
 <tr><td>1.10.8 - 1.10.x</td><td>1.6.2+</td></tr>
 <tr><td>1.9.5-rc1 - 1.9.5</td><td>1.5.0 - 1.5.6</td></tr>
