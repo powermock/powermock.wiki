@@ -2,13 +2,15 @@
 
 **Note that Mockito2 support is currently experimental**
 
-Mockito 2 has a lot of changes and one of major change is that Mockito uses ByteBuddy instead Cglib for creating proxies whereas PowerMock still relies heavily on Cglib. Another issue that PowerMock uses internal classes which now have been updated. The PowerMock team was trying to support Mockito 2 and manage all changes, but currently PowerMock only works with Mockito 2.0.42-beta.
+PowerMock 1.7.0RC2 has experimental support of Mockito 2.4.0. A lot of issues are not still resolved and PowerMock + Mockito uses Cglib instead ByteBuddy, but at least it possible to use both mocking framework together. 
+
+We are continue working on full Mockito 2 support in PowerMock 2. ([#726](https://github.com/powermock/powermock/issues/726))  
 
 Add the following to your pom.xml if you're using JUnit 4.4 or above:
 
 ```xml
 <properties>
-    <powermock.version>1.6.6</powermock.version>
+    <powermock.version>1.7.0RC2</powermock.version>
 </properties>
 <dependencies>
    <dependency>
@@ -30,7 +32,7 @@ Add the following to your pom.xml if you're using JUnit 4.0-4.3:
 
 ```xml
 <properties>
-    <powermock.version>1.6.6</powermock.version>
+    <powermock.version>1.7.0RC2</powermock.version>
 </properties>
 <dependencies>
    <dependency>
@@ -52,7 +54,7 @@ Add the following to your pom.xml if you're using JUnit 3:
 
 ```xml
 <properties>
-    <powermock.version>1.6.6</powermock.version>
+    <powermock.version>1.7.0RC2</powermock.version>
 </properties>
 <dependencies>
    <dependency>
