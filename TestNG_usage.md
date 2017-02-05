@@ -2,6 +2,7 @@
 Since version 1.3.5 PowerMock has basic support for TestNG. Supported versions are:
 <table>
 <blockquote><tr><th align='left'> <b><u>TestNG</u></b></th><th align='left'><b><u>PowerMock</u></b></th></tr>
+<tr><td>6.9.10+</td><td>1.6.5+</td></tr>
 <tr><td>5.13.1+</td><td>1.4.5+</td></tr>
 <tr><td>5.12.1</td><td>1.3.8 - 1.4</td></tr>
 <tr><td>5.11</td><td>1.3.6 & 1.3.7</td></tr>
