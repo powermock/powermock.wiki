@@ -74,6 +74,6 @@ Note that you can mock static methods in a class even though the class is final.
 To mock a static method in a system class you need to follow [this](MockSystem) approach.
 
 ### References ###
-  * [ServiceRegistratorTest](http://code.google.com/p/powermock/source/browse/trunk/examples/DocumentationExamples/src/test/java/powermock/examples/staticmocking/ServiceRegistratorTest.java)
-  * [ServiceRegistrator](http://code.google.com/p/powermock/source/browse/trunk/examples/DocumentationExamples/src/main/java/powermock/examples/staticmocking/ServiceRegistrator.java)
-  * [IdGenerator](http://code.google.com/p/powermock/source/browse/trunk/examples/DocumentationExamples/src/main/java/powermock/examples/staticmocking/IdGenerator.java)
+  * [ServiceRegistratorTest](hhttps://github.com/powermock/powermock-examples-maven/blob/1d4dc5ca3bcc9628f3f4a3b9f0d18a55d48c17b4/tutorial/src/solution/java/demo/org/powermock/examples/tutorial/staticmocking/impl/ServiceRegistratorTest.java)
+  * [ServiceRegistrator](https://github.com/powermock/powermock-examples-maven/blob/1d4dc5ca3bcc9628f3f4a3b9f0d18a55d48c17b4/tutorial/src/main/java/demo/org/powermock/examples/tutorial/staticmocking/impl/ServiceRegistrator.java)
+  * [IdGenerator](https://github.com/powermock/powermock-examples-maven/blob/1d4dc5ca3bcc9628f3f4a3b9f0d18a55d48c17b4/tutorial/src/main/java/demo/org/powermock/examples/tutorial/staticmocking/impl/IdGenerator.java)
