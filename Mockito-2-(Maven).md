@@ -2,7 +2,9 @@
 
 **Note that Mockito2 support is currently experimental**
 
-PowerMock 1.7.0RC2 has experimental support of Mockito 2.4.0. A lot of issues are not still resolved and PowerMock + Mockito uses Cglib instead ByteBuddy, but at least it possible to use both mocking framework together. 
+PowerMock version 1.7.0RC2 and upper has experimental support of Mockito 2.
+
+A lot of issues are not still resolved and PowerMock + Mockito uses Cglib instead ByteBuddy, but at least it possible to use both mocking framework together. 
 
 We are continue working on full Mockito 2 support in PowerMock 2. ([#726](https://github.com/powermock/powermock/issues/726))  
 
