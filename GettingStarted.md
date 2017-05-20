@@ -14,12 +14,12 @@ public class YourTestCase {
 ```
 
 Sample code is available in git:
-  * [Mocking static methods](https://github.com/jayway/powermock/blob/master/modules/module-test/easymock/junit4-test/src/test/java/samples/junit4/singleton/MockStaticTest.java)
-  * [Expect new instance](https://github.com/jayway/powermock/blob/master/modules/module-test/easymock/junit4-test/src/test/java/samples/junit4/expectnew/ExpectNewDemoTest.java)
-  * [Suppress constructor](https://github.com/jayway/powermock/blob/master/modules/module-test/easymock/junit4-test/src/test/java/samples/junit4/suppressconstructor/SuppressConstructorDemoTest.java)
+  * [Mocking static methods with Easymock](https://github.com/powermock/powermock/blob/master/tests/easymock/junit4/src/test/java/samples/junit4/singleton/MockStaticTest.java)
+  * [Expect new instance with Easymock](https://github.com/powermock/powermock/blob/master/tests/easymock/junit4/src/test/java/samples/junit4/expectnew/ExpectNewDemoTest.java)
+  * [Suppress constructor with Easymock](https://github.com/powermock/powermock/blob/master/tests/easymock/junit4/src/test/java/samples/junit4/suppressconstructor/SuppressConstructorDemoTest.java)
 
 JUnit 3 requires a different setup by creating a suite, since test runners are not available. Please view some examples:
-  * [Mocking private methods with JUnit 3](https://github.com/jayway/powermock/blob/master/modules/module-test/easymock/junit3-test/src/test/java/samples/junit3/privateandfinal/PrivateFinalTest.java)
+  * [Mocking private methods with JUnit 3](https://github.com/powermock/powermock/blob/master/tests/easymock/junit4/src/test/java/samples/privateandfinal/PrivateFinalTest.java)
 
 
 ## Maven setup ##
