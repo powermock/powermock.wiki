@@ -1,9 +1,14 @@
-## Maven setup for the EasyMock API with JUnit ##
+# Maven setup for the Mockito 2.x #
+
+## JUnit ##
+
+### JUnit 4.4 or above ###
+
 Add the following to your pom.xml if you're using JUnit 4.4 or above:
 
 ```xml
 <properties>
-    <powermock.version>1.6.6</powermock.version>
+    <powermock.version>1.7.0</powermock.version>
 </properties>
 <dependencies>
    <dependency>
@@ -14,18 +19,20 @@ Add the following to your pom.xml if you're using JUnit 4.4 or above:
    </dependency>
    <dependency>
       <groupId>org.powermock</groupId>
-      <artifactId>powermock-api-easymock</artifactId>
+      <artifactId>powermock-api-mockito2</artifactId>
       <version>${powermock.version}</version>
       <scope>test</scope>
-   </dependency>  
+   </dependency>
 </dependencies>
 ```
+
+### JUnit 4.0-4.3  ###
 
 Add the following to your pom.xml if you're using JUnit 4.0-4.3:
 
 ```xml
 <properties>
-    <powermock.version>1.6.6</powermock.version>
+    <powermock.version>1.7.0</powermock.version>
 </properties>
 <dependencies>
    <dependency>
@@ -36,18 +43,24 @@ Add the following to your pom.xml if you're using JUnit 4.0-4.3:
    </dependency>
    <dependency>
       <groupId>org.powermock</groupId>
-      <artifactId>powermock-api-easymock</artifactId>
+      <artifactId>powermock-api-mockito2</artifactId>
       <version>${powermock.version}</version>
       <scope>test</scope>
-   </dependency>  
+   </dependency>
 </dependencies>
 ```
 
-Add the following to your pom.xml if you're using JUnit 3:
+### JUnit 3 (deprecated) ###
+
+Add the following to your pom.xml if you're using JUnit 3 
+
+```
+   Node: Since PowerMock 2.0 Supporting jUnit 3 will be dropped
+```
 
 ```xml
 <properties>
-    <powermock.version>1.6.6</powermock.version>
+    <powermock.version>1.7.0</powermock.version>
 </properties>
 <dependencies>
    <dependency>
@@ -58,11 +71,31 @@ Add the following to your pom.xml if you're using JUnit 3:
    </dependency>
    <dependency>
       <groupId>org.powermock</groupId>
-      <artifactId>powermock-api-easymock</artifactId>
+      <artifactId>powermock-api-mockito2</artifactId>
+      <version>${powermock.version}</version>
+      <scope>test</scope>
+   </dependency>
+</dependencies>
+```
+
+## TestNG ##
+
+```xml
+<properties>
+    <powermock.version>1.7.0</powermock.version>
+</properties>
+<dependencies>
+   <dependency>
+      <groupId>org.powermock</groupId>
+      <artifactId>powermock-module-testng</artifactId>
+      <version>${powermock.version}</version>
+      <scope>test</scope>
+   </dependency>
+   <dependency>
+      <groupId>org.powermock</groupId>
+      <artifactId>powermock-api-mockito2</artifactId>
       <version>${powermock.version}</version>
       <scope>test</scope>
    </dependency>  
 </dependencies>
 ```
-
-If you're looking for the setup for a version prior to PowerMock 1.4.6 you have to look [here](EasyMock_maven_legacy).

@@ -1,6 +1,6 @@
-## Mock construction of new objects ##
+# Mock construction of new objects #
 
-### Quick summary ###
+## Quick summary ##
 
   1. Use the `@RunWith(PowerMockRunner.class)` annotation at the class-level of the test case.
   1. Use the `@PrepareForTest(ClassThatCreatesTheNewInstance.class)` annotation at the class-level of the test case.
@@ -9,7 +9,7 @@
   1. Use `PowerMock.replay(mockObject, NewInstanceClass.class)` to change the mock object and class to replay mode, alternatively use the `PowerMock.replayAll()` method.
   1. Use `PowerMock.verify(mockObject, NewInstanceClass.class)` to change the mock object and class to verify mode, alternatively use the `PowerMock.verifyAll()` method.
 
-### Example ###
+## Example ##
 Let's say you have a class like this:
 
 ```java
@@ -108,7 +108,7 @@ public class PersistenceManagerTest {
 }
 ```
 
-### More features ###
+## More features ##
 `expectNew` works similar to the normal `expect` method in EasyMock. This means that you can setup expectations to be invoked a certain number of times or throw an exception upon instantiation etc. For example let's say that you for some reason would like to throw an IllegalStateException by the time `new File(..)` is invoked. You can do this by:
 
 ```java
@@ -121,8 +121,8 @@ As another example imagine that a method creates two new File objects and you li
 expectNew(File.class, "path").andReturn(fileMock).times(2);
 ```
 
-### References ###
-  * [PersistenceManagerTest](https://github.com/jayway/powermock/blob/master/examples/DocumentationExamples/src/test/java/powermock/examples/newmocking/PersistenceManagerTest.java)
-  * [PersistenceManager](https://github.com/jayway/powermock/blob/master/examples/DocumentationExamples/src/main/java/powermock/examples/newmocking/PersistenceManager.java)
+## References ##
+  * [PersistenceManagerTest](https://github.com/powermock/powermock-examples-maven/blob/master//DocumentationExamples/src/test/java/powermock/examples/newmocking/PersistenceManagerTest.java)
+  * [PersistenceManager](https://github.com/powermock/powermock-examples-maven/blob/master//DocumentationExamples/src/main/java/powermock/examples/newmocking/PersistenceManager.java)
   * [ExpectNewDemoTest](https://github.com/jayway/powermock/blob/master/modules/module-test/easymock/junit4-test/src/test/java/samples/junit4/expectnew/ExpectNewDemoTest.java)
   * [ExpectNewDemo](https://github.com/jayway/powermock/blob/master/tests/utils/src/main/java/samples/expectnew/ExpectNewDemo.java)

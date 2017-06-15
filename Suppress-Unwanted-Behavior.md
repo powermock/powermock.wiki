@@ -1,6 +1,6 @@
-## Suppressing Unwanted Behavior ##
+# Suppressing Unwanted Behavior #
 
-### Quick summary ###
+## Quick summary ##
   1. Use the `@RunWith(PowerMockRunner.class)` annotation at the class-level of the test case.
   1. Use the `@PrepareForTest(ClassWithEvilParentConstructor.class)` annotation at the class-level of the test case in combination with `suppress(constructor(EvilParent.class))` to suppress all constructors for the EvilParent class.
   1. Use the `Whitebox.newInstance(ClassWithEvilConstructor.class)` method to instantiate a class without invoking the constructor what so ever.
@@ -12,10 +12,10 @@ You'll find the member modification and member matcher methods here:
   * `org.powermock.api.support.membermodification.MemberModifier`
   * `org.powermock.api.support.membermodification.MemberMatcher`
 
-### Example ###
+## Example ##
 Sometimes you want or even need to suppress the behavior of certain constructors, methods or static initializers in order to unit test your own code. A classic example is when your class need to extend from another class in third-party framework of some kind. The problem arise when this 3rd party class does something in its constructor that prevents you from unit testing your own code. For example the framework may try to load a dll or access the network or file system for some reason. Let's take a look at some examples of this.
 
-#### Suppress super class constructors ####
+### Suppress super class constructors ###
 As an example let's look at a class called `ExampleWithEvilParent`, it's really simple:
 
 ```java
@@ -77,7 +77,7 @@ suppress(constructor(ClassWithSeveralConstructors.class, String.class));
 ```
 method.
 
-#### Suppress own constructor ####
+### Suppress own constructor ###
 The example above works when suppressing superclass constructors and class under test. Another way to achieve to suppress the constructor under test is to use the `Whitebox.newInstance` method. E.g. if your own code does something in its constructor that makes it difficult to unit test. This instantiates the class without invoking the constructor at all. For example let's say you want to unit-test the following class:
 
 ```java
@@ -114,7 +114,7 @@ public class ExampleWithEvilConstructorTest {
 ```
 Note that you don't need to use the `@RunWith(..)` annotation or pass the class to the `@PrepareForTest` annotation. It doesn't hurt to do so, but it's not necessary. Another important thing to understand is that since the constructor is never executed the `tested.getMessage()` method returns `null`. You can of course change the state of the message field in the tested instance by [bypassing the encapsulation](BypassEncapsulation).
 
-#### Suppress method ####
+### Suppress method ###
 In some cases you simply want to suppress a method and make it return some default value, in other cases you may _need_ to suppress or mock a method because it does something that prevents you from unit-testing your own class. Look at the following made-up example:
 
 ```java
@@ -158,7 +158,7 @@ public class ExampleWithEvilMethodTest {
 }
 ```
 
-#### Suppress static initializer ####
+### Suppress static initializer ###
 Some times a thrid-party class does something in its static initializer (also called static constructor) that prevents you from unit testing your own class. It's also possible that your own class does something in a static initializer which you don't want to happen when you unit test your class. PowerMock can then simply suppress the static initialization of that class. You do this by specifying the `@SuppressStaticInitializationFor` annotation at the class-level or method-level of the test. For example let's say you want to unit-test the following class:
 
 ```java
@@ -201,7 +201,7 @@ public class ExampleWithEvilStaticInitializerTest {
 }
 ```
 
-#### Suppress fields ####
+### Suppress fields ###
 You can also suppress fields using `suppress(..)`. For example let's say you have to following class:
 
 ```java
@@ -222,13 +222,13 @@ suppress(field(MyClass.class, "myObject"));
 ```
 Invoking the `getMyObject()` will then return `null` for every instance of `MyClass` when it has been prepared for test.
 
-### References ###
-  * [ExampleWithEvilParentTest](https://github.com/jayway/powermock/blob/master/examples/DocumentationExamples/src/test/java/powermock/examples/suppress/constructor/ExampleWithEvilParentTest.java)
-  * [ExampleWithEvilConstructorTest](https://github.com/jayway/powermock/blob/master/examples/DocumentationExamples/src/test/java/powermock/examples/suppress/constructor/ExampleWithEvilConstructorTest.java)
-  * [ExampleWithEvilMethodTest](https://github.com/jayway/powermock/blob/master/examples/DocumentationExamples/src/test/java/powermock/examples/suppress/method/ExampleWithEvilMethodTest.java)
-  * [ExampleWithEvilStaticInitializerTest](https://github.com/jayway/powermock/blob/master/examples/DocumentationExamples/src/test/java/powermock/examples/suppress/staticinitializer/ExampleWithEvilStaticInitializerTest.java)
-  * [ExampleWithEvilParent](https://github.com/jayway/powermock/blob/master/examples/DocumentationExamples/src/main/java/powermock/examples/suppress/constructor/ExampleWithEvilParent.java)
-  * [EvilParent](https://github.com/jayway/powermock/blob/master/examples/DocumentationExamples/src/main/java/powermock/examples/suppress/constructor/EvilParent.java)
-  * [ExampleWithEvilConstructor](https://github.com/jayway/powermock/blob/master/examples/DocumentationExamples/src/main/java/powermock/examples/suppress/constructor/ExampleWithEvilConstructor.java)
-  * [ExampleWithEvilMethod](https://github.com/jayway/powermock/blob/master/examples/DocumentationExamples/src/main/java/powermock/examples/suppress/method/ExampleWithEvilMethod.java)
-  * [ExampleWithEvilStaticInitializer](https://github.com/jayway/powermock/blob/master/examples/DocumentationExamples/src/main/java/powermock/examples/suppress/staticinitializer/ExampleWithEvilStaticInitializer.java)
+## References ##
+  * [ExampleWithEvilParentTest](https://github.com/powermock/powermock-examples-maven/blob/master//DocumentationExamples/src/test/java/powermock/examples/suppress/constructor/ExampleWithEvilParentTest.java)
+  * [ExampleWithEvilConstructorTest](https://github.com/powermock/powermock-examples-maven/blob/master//DocumentationExamples/src/test/java/powermock/examples/suppress/constructor/ExampleWithEvilConstructorTest.java)
+  * [ExampleWithEvilMethodTest](https://github.com/powermock/powermock-examples-maven/blob/master//DocumentationExamples/src/test/java/powermock/examples/suppress/method/ExampleWithEvilMethodTest.java)
+  * [ExampleWithEvilStaticInitializerTest](https://github.com/powermock/powermock-examples-maven/blob/master//DocumentationExamples/src/test/java/powermock/examples/suppress/staticinitializer/ExampleWithEvilStaticInitializerTest.java)
+  * [ExampleWithEvilParent](https://github.com/powermock/powermock-examples-maven/blob/master//DocumentationExamples/src/main/java/powermock/examples/suppress/constructor/ExampleWithEvilParent.java)
+  * [EvilParent](https://github.com/powermock/powermock-examples-maven/blob/master//DocumentationExamples/src/main/java/powermock/examples/suppress/constructor/EvilParent.java)
+  * [ExampleWithEvilConstructor](https://github.com/powermock/powermock-examples-maven/blob/master//DocumentationExamples/src/main/java/powermock/examples/suppress/constructor/ExampleWithEvilConstructor.java)
+  * [ExampleWithEvilMethod](https://github.com/powermock/powermock-examples-maven/blob/master//DocumentationExamples/src/main/java/powermock/examples/suppress/method/ExampleWithEvilMethod.java)
+  * [ExampleWithEvilStaticInitializer](https://github.com/powermock/powermock-examples-maven/blob/master//DocumentationExamples/src/main/java/powermock/examples/suppress/staticinitializer/ExampleWithEvilStaticInitializer.java)

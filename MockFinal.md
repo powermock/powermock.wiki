@@ -1,6 +1,6 @@
-## Mocking final methods or classes ##
+# Mocking final methods or classes #
 
-### Quick summary ###
+## Quick summary ##
 
   1. Use the `@RunWith(PowerMockRunner.class)` annotation at the class-level of the test case.
   1. Use the `@PrepareForTest(ClassWithFinal.class)` annotation at the class-level of the test case.
@@ -8,7 +8,7 @@
   1. Use `PowerMock.replay(mockObject)` to change the mock object to replay mode.
   1. Use `PowerMock.verify(mockObject)` to change the mock object to verify mode.
 
-### Example ###
+## Example ##
 
 Let's assume you're using a third-party library that contains a class called `StateHolder`. For whatever reason this class is final and not only that, the methods are final as well. Imagine also that you need to use this class in your code and you'd still like to be able to unit test your own code in separation. `StateHolder` looks like this:
 
@@ -75,7 +75,7 @@ Note that you need to tell PowerMock which classes you like to mock. This is don
 
 See the [partial mocking](MockPartial) section for information on how to mock only specific methods of a class.
 
-### References ###
-  * [StateFormatterTest](https://github.com/jayway/powermock/blob/master/examples/DocumentationExamples/src/test/java/powermock/examples/finalmocking/StateFormatterTest.java)
-  * [StateFormatter](https://github.com/jayway/powermock/blob/master/examples/DocumentationExamples/src/main/java/powermock/examples/finalmocking/StateFormatter.java)
-  * [StateHolder](https://github.com/jayway/powermock/blob/master/examples/DocumentationExamples/src/main/java/powermock/examples/finalmocking/StateHolder.java)
+## References ##
+  * [StateFormatterTest](https://github.com/powermock/powermock-examples-maven/blob/master//DocumentationExamples/src/test/java/powermock/examples/finalmocking/StateFormatterTest.java)
+  * [StateFormatter](https://github.com/powermock/powermock-examples-maven/blob/master//DocumentationExamples/src/main/java/powermock/examples/finalmocking/StateFormatter.java)
+  * [StateHolder](https://github.com/powermock/powermock-examples-maven/blob/master//DocumentationExamples/src/main/java/powermock/examples/finalmocking/StateHolder.java)

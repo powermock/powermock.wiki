@@ -1,15 +1,15 @@
-## Test Listeners ##
+# Test Listeners #
 
-### Quick summary ###
+## Quick summary ##
 
   1. Use the `@RunWith(PowerMockRunner.class)` annotation at the class-level of the test case.
   1. Use the `@PowerMockListener({Listener1.class, Listener2.class})` annotation at the class-level of the test case.
 
-### Example ###
+## Example ##
 
 PowerMock 1.1 and above has a notion of Test Listeners. Test listeners can be used to get events from the test framework such as when a test method starts and ends and the result of a test execution. The purpose of these test listeners is to provide a test-framework independent way to get and react to these notifications by implementing the `org.powermock.core.spi.PowerMockTestListener` and pass it to the `PowerMockListener` annotation. PowerMock has some built-in test listeners for you to use.
 
-#### AnnotationEnabler ####
+### AnnotationEnabler ###
 **Note:** Since PowerMock 1.3 you no longer have to specify this listener manually. It's now integrated into the runner and mocks are injected automatically.
 
 
@@ -56,7 +56,7 @@ This piece of code will instruct PowerMock to create a partial mock of the `Pers
 
 In Mockito you simply use `spy(..)` to partially mock a class or instance.
 
-#### FieldDefaulter ####
+### FieldDefaulter ###
 This test listener implementation can be used to set the default value for each member-field in a junit test after each test. For many developers it's more or less a standard procedure to create a tearDown method and null out all references when using JUnit (you can read more about this issue [here](http://blogs.atlassian.com/developer/2005/12/reducing_junit_memory_usage.html)). But instead it would be possible to use the FieldDefaulter to accomplish this automatically. As an example let's say you have 5 collaborators that you want to mock in your test and you want to make sure each of them are set to null after each test to allow them to be garbage collected. So instead of doing:
 
 ```java
@@ -98,7 +98,3 @@ public class MyTest {
         ...
 }
 ```
-
-### References ###
-  * [AnnotationDemoWithSetupMethodTest](https://github.com/jayway/powermock/blob/master/modules/module-test/easymock/junit4-test/src/test/java/samples/junit4/annotationbased/AnnotationDemoWithSetupMethodTest.java)
-  * [FinalDemoWithAnnotationInjectionAndFieldDefaulterTest](https://github.com/jayway/powermock/blob/master/modules/module-test/easymock/junit4-test/src/test/java/samples/junit4/annotationbased/FinalDemoWithAnnotationInjectionAndFieldDefaulterTest.java)

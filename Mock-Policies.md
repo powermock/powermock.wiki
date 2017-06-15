@@ -1,11 +1,11 @@
-## Mock Policies ##
+# Mock Policies #
 
-### Quick summary ###
+## Quick summary ##
 
   1. Use the `@RunWith(PowerMockRunner.class)` annotation at the class-level of the test case.
   1. Use the `@MockPolicy(MyMockPolicy.class)` annotation at the class-level of the test case.
 
-### Example ###
+## Example ##
 
 A Mock Policy can be used to make it easier to unit test some code with PowerMock in isolation from a certain framework. A mock policy implementation can for example suppress some methods, suppress static initializers or intercept method calls and change their return value (for example to return a mock object) for a certain framework or set of classes or interfaces. A mock policy can for example be implemented to avoid writing repetitive setup code for your tests. Say that you're using a framework X and that in order for you to test it requires that certain methods should always return a mock implementation. Perhaps some static initializers must be suppressed as well. Instead of copying this code between tests it would be a good idea to write a reusable mock policy.
 
@@ -72,7 +72,7 @@ public class MyTest {
 
 Note that subsequent mock policies in the chain can override the behavior of the preceding policies. In this example this means that `MockPolicyY` could potentially override behavior defined by `MockPolicyX`. If writing custom mock policies it's important to keep this in mind.
 
-### Creating custom mock policies ###
+## Creating custom mock policies ##
 It's possible to create custom mock policies to deal with similar setup and mock behavior. To do this you need to create a class that implements the [org.powermock.core.spi.PowerMockPolicy](https://github.com/jayway/powermock/blob/master/core/src/main/java/org/powermock/core/spi/PowerMockPolicy.java) interface. It contains two methods:
 
 ```java
@@ -158,9 +158,9 @@ public class DependencyUserTest {
 
 If the mock policy wouldn't have been applied the `dependencyData.getData()` would returned "some data".
 
-### References ###
-  * [MyCustomMockPolicy](https://github.com/jayway/powermock/blob/master/examples/DocumentationExamples/src/main/java/powermock/examples/mockpolicy/policy/MyCustomMockPolicy.java)
-  * [DependencyUserTest](https://github.com/jayway/powermock/blob/master/examples/DocumentationExamples/src/test/java/powermock/examples/mockpolicy/DependencyUserTest.java)
-  * [DependencyUser](https://github.com/jayway/powermock/blob/master/examples/DocumentationExamples/src/main/java/powermock/examples/mockpolicy/DependencyUser.java)
-  * [Dependency](https://github.com/jayway/powermock/blob/master/examples/DocumentationExamples/src/main/java/powermock/examples/mockpolicy/nontest/Dependency.java)
-  * [DataObject](https://github.com/jayway/powermock/blob/master/examples/DocumentationExamples/src/main/java/powermock/examples/mockpolicy/nontest/domain/DataObject.java)
+## References ##
+  * [MyCustomMockPolicy](https://github.com/powermock/powermock-examples-maven/blob/master//DocumentationExamples/src/main/java/powermock/examples/mockpolicy/policy/MyCustomMockPolicy.java)
+  * [DependencyUserTest](https://github.com/powermock/powermock-examples-maven/blob/master//DocumentationExamples/src/test/java/powermock/examples/mockpolicy/DependencyUserTest.java)
+  * [DependencyUser](https://github.com/powermock/powermock-examples-maven/blob/master//DocumentationExamples/src/main/java/powermock/examples/mockpolicy/DependencyUser.java)
+  * [Dependency](https://github.com/powermock/powermock-examples-maven/blob/master//DocumentationExamples/src/main/java/powermock/examples/mockpolicy/nontest/Dependency.java)
+  * [DataObject](https://github.com/powermock/powermock-examples-maven/blob/master//DocumentationExamples/src/main/java/powermock/examples/mockpolicy/nontest/domain/DataObject.java)

@@ -1,4 +1,9 @@
-# Using PowerMock with JUnit Delegation Runner #
+# Using @PowerMockRunnerDelegate  #
+
+```
+   Feature avaliable since PowerMock 1.6.0
+```
+
 Since version 1.6.0 PowerMock has support for delegating the test execution to another JUnit runner without using a JUnit Rule. This leaves the actual test-execution to another runner of your choice. For example tests can delegate to "SpringJUnit4ClassRunner", "Parameterized" or the "Enclosed" runner. Usage example:
 
 ```java
@@ -34,4 +39,7 @@ public class FinalDemoTest {
 }
 ```
 
-See examples at <a href='https://github.com/jayway/powermock/tree/master/modules/module-test/mockito/junit4-delegate/src/test/java/powermock/modules/test/mockito/junit4/delegate'>github</a> for more details and examples. Also read the <a href='http://www.jayway.com/2014/11/29/using-another-junit-runner-with-powermock/'>blog post</a>  at the <a href='http://www.jayway.com/sharing-knowledge/blog/'>Jayway Blog</a>.
+
+## References ##
+
+ * [Jayway Blog: Using another JUnit runner with PowerMock](http://www.jayway.com/2014/11/29/using-another-junit-runner-with-powermock)

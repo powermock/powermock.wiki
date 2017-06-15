@@ -1,34 +1,48 @@
-Using PowerMock with Mockito
+# Using PowerMock with Mockito #
 
-# Contents
+## Contents
 1. [Introduction](#introduction)
 1. [Supported Versions](#supported-versions)
+1. [Maven Configuration](#maven-configuration)
 1. [Usage](#usage)
-  1. [Mocking static methods](#mocking-static-method)
-    1. [Verifying Behavior](#how-to-verify-behavior)
-    1. [Argument Matchers](#how-to-use-argument-matchers)
-    1. [Verifying exact number of calls](#how-to-verify-exact-number-of-calls)
-    1. [Stub void static method to throw exception](#how-to-stub-void-static-method-to-throw-exception)
-    1. [Full example for mocking, stubbing & verifying static method](#a-full-example-for-mocking-stubbing--verifying-static-method)
-  1. [Partial Mocking](#partial-mocking)
-  1. [Verifying Behavior](#how-to-verify-behavior-1)
-  1. [Verifying Private Behavior](#how-to-verify-private-behavior)
-  1. [Mock construction of new objects](#how-to-mock-construction-of-new-objects)
-  1. [Verifying construction of new objects](#how-to-verify-construction-of-new-objects)
-  1. [Using Argument Matchers](#use-argument-matchers-1)
-  1. [Spying](#a-full-example-of-spying)
-  1. [Partial mocking of a private method](#a-full-example-of-partial-mocking-of-a-private-method)
+    1. [Mocking static methods](#mocking-static-method)
+        1. [Verifying Behavior](#how-to-verify-behavior)
+        1. [Argument Matchers](#how-to-use-argument-matchers)
+        1. [Verifying exact number of calls](#how-to-verify-exact-number-of-calls)
+        1. [Stub void static method to throw exception](#how-to-stub-void-static-method-to-throw-exception)
+        1. [Full example for mocking, stubbing & verifying static method](#a-full-example-for-mocking-stubbing--verifying-static-method)
+    1. [Partial Mocking](#partial-mocking)
+        1. [Verifying Behavior](#how-to-verify-behavior-1)
+        1. [Verifying Private Behavior](#how-to-verify-private-behavior)
+        1. [Mock construction of new objects](#how-to-mock-construction-of-new-objects)
+        1. [Verifying construction of new objects](#how-to-verify-construction-of-new-objects)
+        1. [Using Argument Matchers](#use-argument-matchers-1)
+        1. [Spying](#a-full-example-of-spying)
+        1. [Partial mocking of a private method](#a-full-example-of-partial-mocking-of-a-private-method)
+1. [Mockito Inline Mock Maker](#Mockito-mock-maker-inline)
 1. [Further Information](#further-information)
+1. [Mockito 1.7](Mockito-Usage-Legacy)
 
-### Introduction ###
+## Introduction ##
 Basically, PowerMock provides a class called "PowerMockito" for creating mock/object/class and initiating verification, and expectations, everything else you can still use Mockito to setup and verify expectation (e.g. times(), anyInt()).
 
 All usages require `@RunWith(PowerMockRunner.class)` and `@PrepareForTest` annotated at class level.
 
-### Supported versions ###
+## Supported versions ##
+
+**Note that Mockito2 support is currently experimental**
+
+PowerMock version 1.7.0 and upper has experimental support of Mockito 2.
+
+A lot of issues are not resolved still. PowerMock uses internal Mockito API, but at least it possible to use both mocking framework together. 
+
+PowerMock team working on full Mockito 2 with Mockito team. ([#726](https://github.com/powermock/powermock/issues/726), [#mockito/1110](https://github.com/mockito/mockito/issues/1110))  
+
+
 <table>
 <tr><th align='left'> <b><u>Mockito</u></b></th><th align='left'><b><u>PowerMock</u></b></th></tr>
-<tr><td>2.7.5</td><td>1.7.0RC3</td></tr>
+<tr><td>2.8.x</td><td>1.7.0</td></tr>
+<tr><td>2.7.5</td><td>1.7.0RC4</td></tr>
 <tr><td>2.4.0</td><td>1.7.0RC2</td></tr>
 <tr><td>2.0.0-beta - 2.0.42-beta</td><td>1.6.5-1.7.0RC</td></tr>
 <tr><td>1.10.8 - 1.10.x</td><td>1.6.2 - 2.0</td></tr>
@@ -42,10 +56,23 @@ All usages require `@RunWith(PowerMockRunner.class)` and `@PrepareForTest` annot
 <tr><td>1.7 </td><td>1.2.5</td></tr>
 </table>
 
-# Usage
+## Maven Configuration ##
+
+### JUnit ###
+  * [Mockito JUnit Maven setup](Mockito-Maven)
+  * [Mockito2 JUnit Maven setup](Mockito-2-Maven)
+  
+### TestNG ###
+  * [Mockito TestNG Maven setup](Mockito-2-Maven#TestNG)
+  * [Mockito2 TestNG Maven setup](Mockito-2-Maven#TestNG)
+  
+
+## Usage ##
 In the examples below we don't use static imports for the method in the Mockito or PowerMockito API for better understanding of where the methods are located. However we strongly encourage you to statically import the methods in your real test cases for improved readability.
 
-## Mocking Static Method ##
+Notes: Mockito team added ability to mock [mocking of final classes/methods](https://github.com/mockito/mockito/wiki/What%27s-new-in-Mockito-2#mock-the-unmockable-opt-in-mocking-of-final-classesmethods) in  Mockito 2.1.0. PowerMock support this feature since PowerMock 1.7.0 (tested with Mockito 2.8.9). The feature can be enable with using [PowerMock Configuration](#mockito-mock-maker-inline). If you use Mockito 2, it is recommended to use Mockito for mocking final methods/classes. 
+
+### Mocking Static Method ###
 How to mock and stub:
 1. Add `@PrepareForTest` at class level.
   
@@ -65,7 +92,7 @@ How to mock and stub:
 
 Note: If you need to mock classes loaded by the java system/bootstrap classloader (those defined in the java.lang or java.net etc) you need to use [this](MockSystem.md) approach.
 
-### How to verify behavior ###
+#### How to verify behavior ####
 Verification of a static method is done in two steps.
   1. First call `PowerMockito.verifyStatic() `to start verifying behavior and then
   1. Call the static method you want to verify.
@@ -78,7 +105,7 @@ Static.firstStaticMethod(param); // 2
 
 Important: You need to call `verifyStatic()` per method verification.
 
-### How to use argument matchers ###
+#### How to use argument matchers ####
 Mockito matchers are may still applied to a PowerMock mock.  For example, using custom argument matchers per mocked static method:
 
 ```java
@@ -86,14 +113,14 @@ PowerMockito.verifyStatic();
 Static.thirdStaticMethod(Mockito.anyInt());
 ```
 
-### How to verify exact number of calls ###
+#### How to verify exact number of calls ####
 You can still use Mockito.VerificationMode (e.g Mockito.times(x)) with `PowerMockito.verifyStatic(Mockito.times(2))`:
 
 ```java
 PowerMockito.verifyStatic(Mockito.times(1));
 ```
 
-### How to stub void static method to throw exception ###
+#### How to stub void static method to throw exception ####
 If not private do:
 
 ```java
@@ -111,7 +138,7 @@ For private methods use PowerMockito.when, e.g.:
 when(tested, "methodToExpect", argument).thenReturn(myReturnValue);
 ```
 
-### A full example for mocking, stubbing & verifying static method ###
+#### A full example for mocking, stubbing & verifying static method ####
 ```java
 @RunWith(PowerMockRunner.class)
 @PrepareForTest(Static.class)
@@ -148,7 +175,7 @@ public class YourTestCase {
 }
 ```
 
-## Partial Mocking ##
+### Partial Mocking ###
 You can use PowerMockito to partially mock a method using PowerMockito.spy. Be careful (the following is taken from the Mockito docs and applies to PowerMockito as well):
 
 Sometimes it's impossible to use the standard `when(..)` method for stubbing spies. Example:
@@ -163,7 +190,7 @@ when(spy.get(0)).thenReturn("foo");
 doReturn("foo").when(spy).get(0);
 ```
 
-## How to verify behavior ##
+### How to verify behavior ###
 
 Just use Mockito.vertify() for standard verification:
 
@@ -171,7 +198,7 @@ Just use Mockito.vertify() for standard verification:
 Mockito.verify(mockObj, times(2)).methodToMock();
 ```
 
-## How to verify private behavior ##
+### How to verify private behavior ###
 Use PowerMockito.verifyPrivate(), e.g.
 
 ```java
@@ -180,7 +207,7 @@ verifyPrivate(tested).invoke("privateMethodName", argument1);
 
 This also works for private static methods.
 
-## How to mock construction of new objects ##
+### How to mock construction of new objects ###
 Use PowerMockito.whenNew, e.g.
 
 ```java
@@ -204,7 +231,7 @@ public class XTest {
 }
 ```
 
-## How to verify construction of new objects ##
+### How to verify construction of new objects ###
 Use PowerMockito.verifyNew, e.g.
 
 ```java
@@ -219,7 +246,7 @@ Mockito.verify(mockObj).methodToMock(Mockito.anyInt());
 ```
 
 
-## A full example of spying ##
+### A full example of spying ###
 ```java
 @RunWith(PowerMockRunner.class)
 // We prepare PartialMockClass for test because it's final or we need to mock private or static methods
@@ -241,7 +268,7 @@ public class YourTestCase {
 }
 ```
 
-## A full example of partial mocking of a private method ##
+### A full example of partial mocking of a private method ###
 (Available in PowerMock version 1.3.6+)
 
 ```java
@@ -265,5 +292,33 @@ public class YourTestCase {
 }
 ```
 
-# Further information #
+## Mockito mock-maker-inline ##
+
+```
+   Feature avaliable since PowerMock 1.7.0
+```
+
+Mockito team added ability to mock [mocking of final classes/methods](https://github.com/mockito/mockito/wiki/What%27s-new-in-Mockito-2#mock-the-unmockable-opt-in-mocking-of-final-classesmethods) in  Mockito 2.1.0. The feature can be enabled via the mockito extension mechanism by creating the file 
+`src/test/resources/mockito-extensions/org.mockito.plugins.MockMaker` containing a single line: 
+
+```
+   mock-maker-inline
+```
+
+But PowerMock implements its own `MockMaker` and has `org.mockito.plugins.MockMaker` . It leads to incompatibility with Mockito `mock-maker-inline`, even if PowerMock just added as dependency and does not use. If two `org.mockito.plugins.MockMaker` exist in path then any only the one can be used, which one is undetermined. 
+
+  
+PowerMock can delegate calls to another `MockMaker`, then test is run without PowerMock. 
+Since PowerMock 1.7.0 it can be configured with using  [PowerMock Configuration](PowerMock-Configuration).
+ 
+`MockMaker` can be configured by creating `org/powermock/extensions/configuration.properties` and setting 
+ 
+```properties
+mockito.mock-maker-class=mock-maker-inline
+``` 
+
+Example of using Mockito `mock-maker-inline` with PowerMock:
+https://github.com/powermock/powermock-examples-maven/tree/master/mockito2
+
+## Further information ##
 Have a look at the [source](https://github.com/jayway/powermock/blob/master/modules/module-test/mockito/junit4/src/test/java/samples/powermockito/junit4) in subversion for examples. Also read the PowerMockito related [blog](http://blog.jayway.com/2009/10/28/untestable-code-with-mockito-and-powermock/) at the [Jayway team blog](http://blog.jayway.com/).

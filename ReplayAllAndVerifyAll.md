@@ -1,9 +1,11 @@
-### Quick summary ###
+# Replay and verify all  #
+
+## Quick summary ##
   1. Use `PowerMock.replayAll` to change all mocks object and classes maintained by PowerMock to replay mode.
   1. Use `PowerMock.verifyAll` verify all mock objects and classes maintained by PowerMock.
   1. Use `PowerMock.resetAll` reset all mock objects and classes maintained by PowerMock.
 
-### Example ###
+## Example ##
 Since version 0.9 of PowerMock you can use `PowerMock.replayAll(..)` and `PowerMock.verifyAll()` to replay and verify all classes and objects created (or in some cases used) by PowerMock.
 
 So for example let's say you have some code like:
@@ -82,6 +84,6 @@ public void testCreateDirectoryStructure_ok_usingEasyMockToCreateTheFileMock() t
 	verifyAll();
 }
 ```
-### References ###
-  * [PersistenceManagerWithReplayAllAndVerifyAllTest](https://github.com/jayway/powermock/blob/master/examples/DocumentationExamples/src/test/java/powermock/examples/newmocking/PersistenceManagerWithReplayAllAndVerifyAllTest.java)
-  * [PersistenceManager](https://github.com/jayway/powermock/blob/master/examples/DocumentationExamples/src/main/java/powermock/examples/newmocking/PersistenceManager.java)
+## References ##
+  * [PersistenceManagerWithReplayAllAndVerifyAllTest](https://github.com/powermock/powermock-examples-maven/blob/master//DocumentationExamples/src/test/java/powermock/examples/newmocking/PersistenceManagerWithReplayAllAndVerifyAllTest.java)
+  * [PersistenceManager](https://github.com/powermock/powermock-examples-maven/blob/master//DocumentationExamples/src/main/java/powermock/examples/newmocking/PersistenceManager.java)

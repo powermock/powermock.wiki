@@ -1,4 +1,9 @@
-# Bootstrapping using a Java agent (experimental) #
+# Bootstrapping using a Java agent #
+
+```
+   Feature avaliable since PowerMock 1.4.9
+```
+
 Since version 1.4.9 it's possible to bootstrap PowerMock using a Java agent instead of using the PowerMockRunner and the RunWith annotation. This allows you to use e.g. other JUnit runners while still benefiting from PowerMock's functionality. The main difference between the agent based bootstrapper and the classloading based bootstrapper is that you don't run into classloading issues when using XML frameworks etc. It's recommended to use this way of bootstrapping when using PowerMock for integration testing larger parts of a system.
 
 ## JUnit ##
@@ -41,26 +46,26 @@ public class SomeTest extends PowerMockTestCase {
 
 ## Maven ##
 
-#### JUnit ####
+### JUnit ###
 ```xml
 <dependency>
   <groupId>org.powermock</groupId>
   <artifactId>powermock-module-junit4-rule-agent</artifactId>
-  <version>${powermock.version}</version>
+  <version>1.7.0</version>
   <scope>test</scope>
 </dependency>
 ```
-#### TestNG ####
+### TestNG ###
 ```xml
 <dependency>
   <groupId>org.powermock</groupId>
   <artifactId>powermock-module-testng-agent</artifactId>
-  <version>${powermock.version}</version>
+  <version>1.7.0</version>
   <scope>test</scope>
 </dependency>
 ```
 
-#### Eager loading of the PowerMock Agent in Maven ####
+### Eager loading of the PowerMock Agent in Maven ###
 In some cases (such as mocking final classes) it may be necessary to load the PowerMock agent eagerly in Maven in order for the tests to work in Surefire. If you experience this please add the following to your pom.xml:
 
 ```xml
@@ -72,7 +77,7 @@ In some cases (such as mocking final classes) it may be necessary to load the Po
                 <version>2.4</version>
                 <configuration>
                     <argLine>
-                        -javaagent:${settings.localRepository}/org/powermock/powermock-module-javaagent/1.6.6/powermock-module-javaagent-1.6.6.jar
+                        -javaagent:${settings.localRepository}/org/powermock/powermock-module-javaagent/1.7.0/powermock-module-javaagent-1.7.0.jar
                     </argLine>
                     <useSystemClassloader>true</useSystemClassloader>
                 </configuration>
@@ -80,9 +85,6 @@ In some cases (such as mocking final classes) it may be necessary to load the Po
         </plugins>
 </build>  
 ```
-
-You can have a look at a working example [here](https://github.com/jayway/powermock/tree/master/modules/module-test/mockito/junit4-agent).
-
 ## Non-Maven users ##
 You need to download [powermock-java-agent](http://search.maven.org/remotecontent?filepath=org/powermock/powermock-module-javaagent/1.6.6/powermock-module-javaagent-1.6.6.jar) ([source](http://search.maven.org/remotecontent?filepath=org/powermock/powermock-module-javaagent/1.6.6/powermock-module-javaagent-1.6.6-sources.jar), [javadoc](http://search.maven.org/remotecontent?filepath=org/powermock/powermock-module-javaagent/1.6.6/powermock-module-javaagent-1.6.6-javadoc.jar)) and either [powermock-module-junit4-rule-agent](http://search.maven.org/remotecontent?filepath=org/powermock/powermock-module-junit4-rule-agent/1.6.6/powermock-module-junit4-rule-agent-1.6.6.jar) ([sources](http://search.maven.org/remotecontent?filepath=org/powermock/powermock-module-junit4-rule-agent/1.6.6/powermock-module-junit4-rule-agent-1.6.6-sources.jar), [javadoc](http://search.maven.org/remotecontent?filepath=org/powermock/powermock-module-junit4-rule-agent/1.6.6/powermock-module-junit4-rule-agent-1.6.6-javadoc.jar)) if using JUnit or [powermock-module-testng-agent](http://search.maven.org/remotecontent?filepath=org/powermock/powermock-module-testng-agent/1.6.6/powermock-module-testng-agent-1.6.6.jar) ([sources](http://search.maven.org/remotecontent?filepath=org/powermock/powermock-module-testng-agent/1.6.6/powermock-module-testng-agent-1.6.6-sources.jar), [javadoc](http://search.maven.org/remotecontent?filepath=org/powermock/powermock-module-testng-agent/1.6.6/powermock-module-testng-agent-1.6.6-javadoc.jar)) if using TestNG.
 
@@ -108,6 +110,5 @@ default classpath_ (this is to ensure the agent loads before junit).
 
 ## References ##
 
-Refer to the examples for [JUnit](https://github.com/jayway/powermock/tree/master/modules/module-test/mockito/junit4/src/test/java/samples/powermockito/junit4) or [TestNG](https://github.com/jayway/powermock/tree/master/modules/module-test/easymock/testng-agent-test/src/test/java/samples/testng/agent).
-
-Or check out the Spring Integration Test with PowerMock and Mockito [example](https://github.com/jayway/powermock/tree/master/examples/spring-mockito-xml-agent).
+* [JUnit Examples](https://github.com/powermock/powermock/tree/master/tests/mockito/junit4-agent/src/test/java/samples/powermockito/junit4/agent)
+* Spring Integration Test with PowerMock and Mockito [example](https://github.com/jayway/powermock/tree/master/examples/spring-mockito-xml-agent).

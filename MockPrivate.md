@@ -1,6 +1,6 @@
-## Mocking private methods ##
+# Mocking private methods #
 
-### Quick summary ###
+## Quick summary ##
 
   1. Use the `@RunWith(PowerMockRunner.class)` annotation at the class-level of the test case.
   1. Use the `@PrepareForTest(ClassWithPrivateMethod.class)` annotation at the class-level of the test case.
@@ -9,7 +9,7 @@
   1. Use `PowerMock.replay(mockObject)` to change the mock object to replay mode.
   1. Use `PowerMock.verify(mockObject)` to change the mock object to verify mode.
 
-### Example ###
+## Example ##
 
 Assume that you have a class called `DataService` that you like to unit test which looks like this:
 
@@ -110,8 +110,6 @@ public void testReplaceData() throws Exception {
 }
 ```
 
-### References ###
-  * [DataServiceTest](https://github.com/jayway/powermock/blob/master/examples/DocumentationExamples/src/test/java/powermock/examples/privatemocking/DataServiceTest.java)
-  * [DataService](https://github.com/jayway/powermock/blob/master/examples/DocumentationExamples/src/main/java/powermock/examples/privatemocking/DataService.java)
-  * [PrivateMethodDemoTest](https://github.com/jayway/powermock/blob/master/modules/module-test/easymock/junit4-test/src/test/java/samples/junit4/privatemocking/PrivateMethodDemoTest.java)
-  * [PrivateMethodDemo](https://github.com/jayway/powermock/blob/master/tests/utils/src/main/java/samples/privatemocking/PrivateMethodDemo.java)
+## References ##
+  * [DataServiceTest](https://github.com/powermock/powermock-examples-maven/blob/master//DocumentationExamples/src/test/java/powermock/examples/privatemocking/DataServiceTest.java)
+  * [DataService](https://github.com/powermock/powermock-examples-maven/blob/master//DocumentationExamples/src/main/java/powermock/examples/privatemocking/DataService.java)

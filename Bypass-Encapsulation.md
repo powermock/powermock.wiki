@@ -1,13 +1,17 @@
-## Bypass encapsulation ##
+# Bypass encapsulation #
 
-### Quick summary ###
+## Quick summary ##
 
-  1. Use `Whitebox.setInternalState(..)` to set a private member of an instance or class.
-  1. Use `Whitebox.getInternalState(..)` to get a private member of an instance or class.
-  1. Use `Whitebox.invokeMethod(..)` to invoke a private method of an instance or class.
+[Whitebox](http://www.javadoc.io/doc/org.powermock/powermock-reflect/1.7.0) class provides a set of methods which could you help bypass encapsulation if it required. Usually, it's not a good idea to get/modify non-public fields, but sometimes it's only way to cover code by test for future refactoring.   
+
+  1. Use `Whitebox.setInternalState(..)` to set a non-public member of an instance or class.
+  1. Use `Whitebox.getInternalState(..)` to get a non-public member of an instance or class.
+  1. Use `Whitebox.invokeMethod(..)` to invoke a non-public method of an instance or class.
   1. Use `Whitebox.invokeConstructor(..)` to create an instance of a class with a private constructor.
 
-### Example ###
+
+
+## Example ##
 
 ### Access internal state ###
 For mutable objects internal state may change after a method has been invoked. When unit testing such objects it's good to have an easy way to get a hold of this state and see if it has updated accordingly. PowerMock supplies several useful reflection utilities specially designed to be used with unit testing. All of these reflection utilities are located in the `org.powermock.reflect.Whitebox` class.
@@ -233,10 +237,9 @@ Here we explicitly tell PowerMock to expect the call to the constructor that tak
 All of these things can be achieved without using PowerMock, this is just normal Java reflection. However reflection requires much boiler-plate code and can be error prone and thus PowerMock provides you with these utility methods instead. PowerMock gives you a choice on whether to refactor your code and add getter/setter methods for checking/altering internal state or whether to use its utility methods to accomplish the same thing without changing the production code. It's up to you!
 
 ### References ###
-  * [ServiceHolderTest](https://github.com/jayway/powermock/blob/master/examples/DocumentationExamples/src/test/java/powermock/examples/bypassencapsulation/ServiceHolderTest.java)
-  * [ServiceHolder](https://github.com/jayway/powermock/blob/master/examples/DocumentationExamples/src/main/java/powermock/examples/bypassencapsulation/ServiceHolder.java)
-  * [ReportGeneratorTest](https://github.com/jayway/powermock/blob/master/examples/DocumentationExamples/src/test/java/powermock/examples/bypassencapsulation/ReportGeneratorTest.java)
-  * [ReportGenerator](https://github.com/jayway/powermock/blob/master/examples/DocumentationExamples/src/main/java/powermock/examples/bypassencapsulation/ReportGenerator.java)
-  * [ReportDaoTest](https://github.com/jayway/powermock/blob/master/examples/DocumentationExamples/src/test/java/powermock/examples/bypassencapsulation/ReportDaoTest.java)
-  * [ReportDao](https://github.com/jayway/powermock/blob/master/examples/DocumentationExamples/src/main/java/powermock/examples/bypassencapsulation/ReportDao.java)
-  * [WhiteboxTest](https://github.com/jayway/powermock/blob/master/reflect/src/test/java/org/powermock/reflect/WhiteBoxTest.java)
+  * [ServiceHolderTest](https://github.com/powermock/powermock-examples-maven/blob/master/DocumentationExamples/src/test/java/powermock/examples/bypassencapsulation/ServiceHolderTest.java)
+  * [ServiceHolder](https://github.com/powermock/powermock-examples-maven/blob/master/DocumentationExamples/src/main/java/powermock/examples/bypassencapsulation/ServiceHolder.java)
+  * [ReportGeneratorTest](https://github.com/powermock/powermock-examples-maven/blob/master/DocumentationExamples/src/test/java/powermock/examples/bypassencapsulation/ReportGeneratorTest.java)
+  * [ReportGenerator](https://github.com/powermock/powermock-examples-maven/blob/master/DocumentationExamples/src/main/java/powermock/examples/bypassencapsulation/ReportGenerator.java)
+  * [ReportDaoTest](https://github.com/powermock/powermock-examples-maven/blob/master/DocumentationExamples/src/test/java/powermock/examples/bypassencapsulation/ReportDaoTest.java)
+  * [ReportDao](https://github.com/powermock/powermock-examples-maven/blob/master/DocumentationExamples/src/main/java/powermock/examples/bypassencapsulation/ReportDao.java)

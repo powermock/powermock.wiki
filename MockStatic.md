@@ -1,6 +1,6 @@
-## Mocking static methods ##
+# Mocking static methods #
 
-### Quick summary ###
+## Quick summary ##
 
   1. Use the `@RunWith(PowerMockRunner.class)` annotation at the class-level of the test case.
   1. Use the `@PrepareForTest(ClassThatContainsStaticMethod.class)` annotation at the class-level of the test case.
@@ -8,7 +8,7 @@
   1. Use `PowerMock.replay(ClassThatContainsStaticMethod.class)` to change the class to replay mode.
   1. Use `PowerMock.verify(ClassThatContainsStaticMethod.class)` to change the class to verify mode.
 
-### Example ###
+## Example ##
 
 Mocking a static method in PowerMock requires the use of the "mockStatic" method in PowerMock. Let's say you have a class, ServiceRegistrator, with a method called registerService that looks like this:
 
@@ -73,7 +73,7 @@ Note that you can mock static methods in a class even though the class is final.
 
 To mock a static method in a system class you need to follow [this](MockSystem) approach.
 
-### References ###
+## References ##
   * [ServiceRegistratorTest](https://github.com/powermock/powermock-examples-maven/blob/1d4dc5ca3bcc9628f3f4a3b9f0d18a55d48c17b4/tutorial/src/solution/java/demo/org/powermock/examples/tutorial/staticmocking/impl/ServiceRegistratorTest.java)
   * [ServiceRegistrator](https://github.com/powermock/powermock-examples-maven/blob/1d4dc5ca3bcc9628f3f4a3b9f0d18a55d48c17b4/tutorial/src/main/java/demo/org/powermock/examples/tutorial/staticmocking/impl/ServiceRegistrator.java)
   * [IdGenerator](https://github.com/powermock/powermock-examples-maven/blob/1d4dc5ca3bcc9628f3f4a3b9f0d18a55d48c17b4/tutorial/src/main/java/demo/org/powermock/examples/tutorial/staticmocking/impl/IdGenerator.java)
