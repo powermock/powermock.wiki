@@ -19,7 +19,7 @@
         1. [Using Argument Matchers](#use-argument-matchers-1)
         1. [Spying](#a-full-example-of-spying)
         1. [Partial mocking of a private method](#a-full-example-of-partial-mocking-of-a-private-method)
-1. [Mockito Inline Mock Maker](#Mockito-mock-maker-inline)
+1. [Mockito Inline Mock Maker](#mockito-mock-maker-inline)
 1. [Further Information](#further-information)
 1. [Mockito 1.7](Mockito-Usage-Legacy)
 
