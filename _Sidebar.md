@@ -9,7 +9,7 @@
   * [Mock Policies](Mock-Policies)
   * [Mock system classes](Mock-System)
 * [EasyMock](EasyMock)
-* [Mockito](Mockito-Usage)
+* [Mockito](Mockito)
 * [Robolectric](Robolectric)
 * [TestNG](TestNG)
 * [Code coverage with JaCoCo](Code-coverage-with-JaCoCo)
