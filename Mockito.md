@@ -298,19 +298,19 @@ public class YourTestCase {
 Feature available as of PowerMock 1.7.0
 ```
 
-The Mockito team added the ability to mock [mocking of final classes/methods](https://github.com/mockito/mockito/wiki/What%27s-new-in-Mockito-2#mock-the-unmockable-opt-in-mocking-of-final-classesmethods) in Mockito 2.1.0. This feature can be enabled in PowerMock by creating the file 
+The Mockito team added the support for [mocking of final classes/methods](https://github.com/mockito/mockito/wiki/What%27s-new-in-Mockito-2#mock-the-unmockable-opt-in-mocking-of-final-classesmethods) in Mockito 2.1.0. This feature can be enabled in PowerMock by adding the following file 
 `src/test/resources/mockito-extensions/org.mockito.plugins.MockMaker` containing a single line: 
 
 ```
 mock-maker-inline
 ```
 
-But PowerMock implements its own `MockMaker` and has `org.mockito.plugins.MockMaker` . It leads to incompatibility with Mockito `mock-maker-inline`, even if PowerMock just added as dependency and does not use. If two `org.mockito.plugins.MockMaker` exist in path then any only the one can be used, which one is undetermined. 
+PowerMock implements its own `MockMaker` which leads to incompatibility with Mockito `mock-maker-inline`, even if PowerMock is just added as a dependency and not used. If two `org.mockito.plugins.MockMaker` exist in path then any only one can be used, which one is undetermined.
   
-PowerMock can delegate calls to another `MockMaker`, then test is run without PowerMock. 
-Since PowerMock 1.7.0 it can be configured with using  [PowerMock Configuration](PowerMock-Configuration).
+PowerMock can however delegate calls to another `MockMaker`, and for then tests are run without PowerMock. 
+Since PowerMock 1.7.0 this can be configured with using the [PowerMock Configuration](PowerMock-Configuration).
  
-`MockMaker` can be configured by creating `org/powermock/extensions/configuration.properties` and setting 
+The `MockMaker` can be configured by creating the file `org/powermock/extensions/configuration.properties` and setting:
  
 ```properties
 mockito.mock-maker-class=mock-maker-inline
