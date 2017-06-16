@@ -34,8 +34,8 @@ public class YourTestCase {
 
 ### TestNG ###
   * [EasyMock TestNG Maven setup](EasyMock-Maven)
-  * [Mockito TestNG Maven setup](Mockito-2-Maven#TestNG)
-  * [Mockito2 TestNG Maven setup](Mockito-2-Maven#TestNG)
+  * [Mockito TestNG Maven setup](Mockito-Maven#testng)
+  * [Mockito2 TestNG Maven setup](Mockito-2-Maven#testng)
 
 ## Non maven users ##
 
