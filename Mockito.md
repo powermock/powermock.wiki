@@ -295,18 +295,17 @@ public class YourTestCase {
 ## Mockito mock-maker-inline ##
 
 ```
-   Feature avaliable since PowerMock 1.7.0
+Feature available as of PowerMock 1.7.0
 ```
 
-Mockito team added ability to mock [mocking of final classes/methods](https://github.com/mockito/mockito/wiki/What%27s-new-in-Mockito-2#mock-the-unmockable-opt-in-mocking-of-final-classesmethods) in  Mockito 2.1.0. The feature can be enabled via the mockito extension mechanism by creating the file 
+The Mockito team added the ability to mock [mocking of final classes/methods](https://github.com/mockito/mockito/wiki/What%27s-new-in-Mockito-2#mock-the-unmockable-opt-in-mocking-of-final-classesmethods) in Mockito 2.1.0. This feature can be enabled in PowerMock by creating the file 
 `src/test/resources/mockito-extensions/org.mockito.plugins.MockMaker` containing a single line: 
 
 ```
-   mock-maker-inline
+mock-maker-inline
 ```
 
 But PowerMock implements its own `MockMaker` and has `org.mockito.plugins.MockMaker` . It leads to incompatibility with Mockito `mock-maker-inline`, even if PowerMock just added as dependency and does not use. If two `org.mockito.plugins.MockMaker` exist in path then any only the one can be used, which one is undetermined. 
-
   
 PowerMock can delegate calls to another `MockMaker`, then test is run without PowerMock. 
 Since PowerMock 1.7.0 it can be configured with using  [PowerMock Configuration](PowerMock-Configuration).
