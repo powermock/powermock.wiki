@@ -45,7 +45,7 @@ powermock.global-ignore="org.myproject.*","org.3rdpatproject.SomeClass"
 
 ## Mockito mock-maker-inline ##
   
-PowerMock can delegate calls to another `MockMaker`, then test is run without PowerMock. It can be configured by adding property to configuration file:
+PowerMock can delegate calls to another `MockMaker`, these tests are run without PowerMock. This can be configured by adding the following property to configuration file:
  
 ```properties
 mockito.mock-maker-class=mock-maker-inline
