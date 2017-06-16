@@ -2,7 +2,7 @@
 ## Current direct downloads ##
 | File | Description |
 |:-----|:------------|
-| [powermock-easymock-junit-1.7.0.zip](https://dl.bintray.com/powermock/generic/distributions/powermock-easymock-junit-1.7.0R.zip)  | PowerMock 1.7.0 with EasyMock and JUnit including dependencies |
+| [powermock-easymock-junit-1.7.0.zip](https://dl.bintray.com/powermock/generic/distributions/powermock-easymock-junit-1.7.0.zip)  | PowerMock 1.7.0 with EasyMock and JUnit including dependencies |
 | [powermock-easymock-testng-1.7.0.zip](https://dl.bintray.com/powermock/generic/distributions/powermock-easymock-testng-1.7.0.zip)  | PowerMock 1.7.0 with EasyMock and TestNG including dependencies |
 | [powermock-mockito-junit-1.7.0.zip](https://dl.bintray.com/powermock/generic/distributions/powermock-mockito-junit-1.7.0.zip)  | PowerMock 1.7.0 with Mockito and JUnit including dependencies |
 | [powermock-mockito-testng-1.7.0.zip](https://dl.bintray.com/powermock/generic/distributions/powermock-mockito-testng-1.7.0.zip)  | 	PowerMock 1.7.0 with Mockito and TestNG including dependencies |
