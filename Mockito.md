@@ -320,4 +320,4 @@ Example of using Mockito `mock-maker-inline` with PowerMock:
 https://github.com/powermock/powermock-examples-maven/tree/master/mockito2
 
 ## Further information ##
-Have a look at the [source](https://github.com/jayway/powermock/blob/master/modules/module-test/mockito/junit4/src/test/java/samples/powermockito/junit4) in subversion for examples. Also read the PowerMockito related [blog](http://blog.jayway.com/2009/10/28/untestable-code-with-mockito-and-powermock/) at the [Jayway team blog](http://blog.jayway.com/).
+Have a look at the [source](https://github.com/powermock/powermock/tree/master/tests/mockito/junit4/src/test/java/samples/powermockito/junit4) in GitHub for examples. Also read the PowerMockito related [blog](http://blog.jayway.com/2009/10/28/untestable-code-with-mockito-and-powermock/) at the [Jayway team blog](http://blog.jayway.com/).
