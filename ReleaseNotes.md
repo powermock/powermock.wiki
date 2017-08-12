@@ -1,5 +1,6 @@
 # Menu
 
+* [Release Notes 1.7.1](https://github.com/powermock/powermock/releases/tag/powermock-1.7.1)
 * [Release Notes 1.7.0](https://github.com/powermock/powermock/releases/tag/powermock-1.7.0)
 * [Release Notes 1.6.6](Release-Notes-PowerMock-1.6.6)
 * [Release Notes 1.6.5](Release-Notes-PowerMock-1.6.5)
