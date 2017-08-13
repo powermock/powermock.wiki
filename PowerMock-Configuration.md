@@ -12,11 +12,11 @@ org/powermock/extensions/configuration.properties
     
 ## Global @PowerMockIgnore ##
 
-By default PowerMock loads all classes with its [MockClassLoader](http://www.javadoc.io/doc/org.powermock/powermock-core/1.7.0). The classloader loads and modified all classes except:
+By default PowerMock loads all classes with its [MockClassLoader](http://www.javadoc.io/doc/org.powermock/powermock-core/1.7.1). The classloader loads and modified all classes except:
 * system classes. They are deferred to system classloader
 * classes located in packages that are specified as ignored.
 
-Before 1.7.0 the only one way to ignore a package was to use the [@PowerMockIgnore](http://www.javadoc.io/doc/org.powermock/powermock-core/1.7.0) annotation:
+Before 1.7.0 the only one way to ignore a package was to use the [@PowerMockIgnore](http://www.javadoc.io/doc/org.powermock/powermock-core/1.7.1) annotation:
 
 ```java
  @PowerMockIgnore("org.myproject.*")

@@ -12,7 +12,7 @@ Add the following to your pom.xml if you're using JUnit 4.4 or above:
 
 ```xml
 <properties>
-    <powermock.version>1.7.0</powermock.version>
+    <powermock.version>1.7.1</powermock.version>
 </properties>
 <dependencies>
    <dependency>
@@ -36,7 +36,7 @@ Add the following to your pom.xml if you're using JUnit 4.0-4.3:
 
 ```xml
 <properties>
-    <powermock.version>1.7.0</powermock.version>
+    <powermock.version>1.7.1</powermock.version>
 </properties>
 <dependencies>
    <dependency>
@@ -64,7 +64,7 @@ Add the following to your pom.xml if you're using JUnit 3
 
 ```xml
 <properties>
-    <powermock.version>1.7.0</powermock.version>
+    <powermock.version>1.7.1</powermock.version>
 </properties>
 <dependencies>
    <dependency>
@@ -86,7 +86,7 @@ Add the following to your pom.xml if you're using JUnit 3
 
 ```xml
 <properties>
-    <powermock.version>1.7.0</powermock.version>
+    <powermock.version>1.7.1</powermock.version>
 </properties>
 <dependencies>
    <dependency>

@@ -41,7 +41,7 @@ PowerMock team working on full Mockito 2 with Mockito team. ([#726](https://gith
 
 <table>
 <tr><th align='left'> <b><u>Mockito</u></b></th><th align='left'><b><u>PowerMock</u></b></th></tr>
-<tr><td>2.8.x</td><td>1.7.0</td></tr>
+<tr><td>2.8.x</td><td>1.7.0-1.7.1</td></tr>
 <tr><td>2.7.5</td><td>1.7.0RC4</td></tr>
 <tr><td>2.4.0</td><td>1.7.0RC2</td></tr>
 <tr><td>2.0.0-beta - 2.0.42-beta</td><td>1.6.5-1.7.0RC</td></tr>
@@ -94,30 +94,30 @@ Note: If you need to mock classes loaded by the java system/bootstrap classloade
 
 #### How to verify behavior ####
 Verification of a static method is done in two steps.
-  1. First call `PowerMockito.verifyStatic() `to start verifying behavior and then
-  1. Call the static method you want to verify.
+  1. First call `PowerMockito.verifyStatic(Static.class) `to start verifying behavior and then
+  1. Call the static method of the `Static.class` to verify.
 For example:
 
 ```java
-PowerMockito.verifyStatic(); // 1
+PowerMockito.verifyStatic(Static.class); // 1
 Static.firstStaticMethod(param); // 2
 ```
 
-Important: You need to call `verifyStatic()` per method verification.
+Important: You need to call `verifyStatic(Static.class)` per method verification.
 
 #### How to use argument matchers ####
 Mockito matchers are may still applied to a PowerMock mock.  For example, using custom argument matchers per mocked static method:
 
 ```java
-PowerMockito.verifyStatic();
+PowerMockito.verifyStatic(Static.class);
 Static.thirdStaticMethod(Mockito.anyInt());
 ```
 
 #### How to verify exact number of calls ####
-You can still use Mockito.VerificationMode (e.g Mockito.times(x)) with `PowerMockito.verifyStatic(Mockito.times(2))`:
+You can still use Mockito.VerificationMode (e.g Mockito.times(x)) with `PowerMockito.verifyStatic(Static.class, Mockito.times(2))`:
 
 ```java
-PowerMockito.verifyStatic(Mockito.times(1));
+PowerMockito.verifyStatic(Static.class, Mockito.times(1));
 ```
 
 #### How to stub void static method to throw exception ####
@@ -154,21 +154,21 @@ public class YourTestCase {
         // execute your test
         classCallStaticMethodObj.execute();
 
-        // Different from Mockito, always use PowerMockito.verifyStatic() first
+        // Different from Mockito, always use PowerMockito.verifyStatic(Class) first
         // to start verifying behavior
-        PowerMockito.verifyStatic(Mockito.times(2));
+        PowerMockito.verifyStatic(Static.class, Mockito.times(2));
         // IMPORTANT:  Call the static method you want to verify
         Static.firstStaticMethod(param);
 
 
-        // IMPORTANT: You need to call verifyStatic() per method verification, 
-        // so call verifyStatic() again
-        PowerMockito.verifyStatic(); // default times is once
+        // IMPORTANT: You need to call verifyStatic(Class) per method verification, 
+        // so call verifyStatic(Class) again
+        PowerMockito.verifyStatic(Static.class); // default times is once
         // Again call the static method which is being verified 
         Static.secondStaticMethod();
 
-        // Again, remember to call verifyStatic()
-        PowerMockito.verifyStatic(Mockito.never());
+        // Again, remember to call verifyStatic(Class)
+        PowerMockito.verifyStatic(Static.class, Mockito.never());
         // And again call the static method. 
         Static.thirdStaticMethod();
     }

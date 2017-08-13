@@ -42,18 +42,18 @@ public class YourTestCase {
 ### EasyMock
 
 JUnit:
-Download the [EasyMock](https://bintray.com/powermock/generic/download_file?file_path=distributions%2Fpowermock-easymock-junit-1.7.0RC4.zip) zip-file with PowerMock and all its dependencies and add those to your project.
+Download the [EasyMock](https://bintray.com/powermock/generic/download_file?file_path=distributions%2Fpowermock-easymock-junit-1.7.1.zip) zip-file with PowerMock and all its dependencies and add those to your project.
 
 TestNG:
-Download the [EasyMock](https://bintray.com/powermock/generic/download_file?file_path=distributions%2Fpowermock-easymock-testng-1.7.0.zip) zip-file with PowerMock and all its dependencies and add those to your project.
+Download the [EasyMock](https://bintray.com/powermock/generic/download_file?file_path=distributions%2Fpowermock-easymock-testng-1.7.1.zip) zip-file with PowerMock and all its dependencies and add those to your project.
 
 ### Mockito
 
 JUnit:
-Download the [Mockito](https://bintray.com/powermock/generic/download_file?file_path=distributions%2Fpowermock-mockito-junit-1.7.0.zip) zip-file with PowerMock and all its dependencies and add those to your project.
+Download the [Mockito](https://bintray.com/powermock/generic/download_file?file_path=distributions%2Fpowermock-mockito-junit-1.7.1.zip) zip-file with PowerMock and all its dependencies and add those to your project.
 
 TestNG:
-Download the [Mockito](https://bintray.com/powermock/generic/download_file?file_path=distributions%2Fpowermock-mockito-testng-1.7.0.zip) zip-file with PowerMock and all its dependencies and add those to your project.
+Download the [Mockito](https://bintray.com/powermock/generic/download_file?file_path=distributions%2Fpowermock-mockito-testng-1.7.1.zip) zip-file with PowerMock and all its dependencies and add those to your project.
 ## Need to combine PowerMock with another JUnit runner?
   * First try the [JUnit Delegation Runner](JUnit_Delegating_Runner) and if that doesn't work then try the [PowerMockRule](PowerMockRule) or [PowerMock Java Agent](PowerMockAgent).
 
@@ -70,9 +70,9 @@ Use the [PowerMock Java Agent](PowerMockAgent) if you're having classloading pro
   git clone https://git@github.com:powermock/powermock-examples-maven.git
   ```
 
-2. Check out version 1.7.0:
+2. Check out version 1.7.1:
   ```bash
-  git checkout powermock-1.7.0
+  git checkout powermock-1.7.1
   ```
 
-3. Step into the `examples/tutorial/` folder and follow the instructions in the [readme.txt](https://raw.githubusercontent.com/powermock/powermock-examples-maven/powermock-1.7.0/examples/tutorial/readme.txt) file.
+3. Step into the `examples/tutorial/` folder and follow the instructions in the [readme.txt](https://raw.githubusercontent.com/powermock/powermock-examples-maven/powermock-1.7.1/examples/tutorial/readme.txt) file.

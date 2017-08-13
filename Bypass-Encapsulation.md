@@ -2,7 +2,7 @@
 
 ## Quick summary ##
 
-[Whitebox](http://www.javadoc.io/doc/org.powermock/powermock-reflect/1.7.0) class provides a set of methods which could you help bypass encapsulation if it required. Usually, it's not a good idea to get/modify non-public fields, but sometimes it's only way to cover code by test for future refactoring.   
+[Whitebox](http://www.javadoc.io/doc/org.powermock/powermock-reflect/1.7.1) class provides a set of methods which could you help bypass encapsulation if it required. Usually, it's not a good idea to get/modify non-public fields, but sometimes it's only way to cover code by test for future refactoring.   
 
   1. Use `Whitebox.setInternalState(..)` to set a non-public member of an instance or class.
   1. Use `Whitebox.getInternalState(..)` to get a non-public member of an instance or class.
