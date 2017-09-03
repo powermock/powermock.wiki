@@ -66,9 +66,17 @@ Use the [PowerMock Java Agent](PowerMockAgent) if you're having classloading pro
 ## Need Tutorial ? ##
 
 1. Clone the project from git using:
+
+ Using SSH
   ```bash
-  git clone https://git@github.com:powermock/powermock-examples-maven.git
+  git clone git@github.com:powermock/powermock-examples-maven.git
   ```
+
+  Using HTTPS
+  ```bash
+  git clone https://github.com/powermock/powermock-examples-maven.git
+  ```
+
 
 2. Check out version 1.7.1:
   ```bash
