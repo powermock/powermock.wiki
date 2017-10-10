@@ -41,7 +41,7 @@ PowerMock team working on full Mockito 2 with Mockito team. ([#726](https://gith
 
 <table>
 <tr><th align='left'> <b><u>Mockito</u></b></th><th align='left'><b><u>PowerMock</u></b></th></tr>
-<tr><td>2.8.x</td><td>1.7.0-1.7.1</td></tr>
+<tr><td>2.8.x</td><td>1.7.x</td></tr>
 <tr><td>2.7.5</td><td>1.7.0RC4</td></tr>
 <tr><td>2.4.0</td><td>1.7.0RC2</td></tr>
 <tr><td>2.0.0-beta - 2.0.42-beta</td><td>1.6.5-1.7.0RC</td></tr>
