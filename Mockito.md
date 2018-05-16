@@ -90,7 +90,7 @@ How to mock and stub:
   Mockito.when(Static.firstStaticMethod(param)).thenReturn(value);
   ```
 
-Note: If you need to mock classes loaded by the java system/bootstrap classloader (those defined in the java.lang or java.net etc) you need to use [this](MockSystem.md) approach.
+Note: If you need to mock classes loaded by the java system/bootstrap classloader (those defined in the java.lang or java.net etc) you need to use [this](Mock-System) approach.
 
 #### How to verify behavior ####
 Verification of a static method is done in two steps.
