@@ -5,12 +5,12 @@ PowerMock consists of two extension API's.
 
 One for [EasyMock](EasyMock) and one for [Mockito](Mockito). To use PowerMock you need to depend on one of these API's as well as a test framework.
  
- Currently PowerMock supports JUnit and [TestNG](TestNG). There are three different JUnit test executors available, one for JUnit 4.4+, one for JUnit 4.0-4.3 and one for JUnit 3 (deprecated). 
+ Currently PowerMock supports JUnit and [TestNG](TestNG). There are three different JUnit test executors available, one for JUnit 4.4-4.12, one for JUnit 4.0-4.3. The test executor for JUnit 3 is not avaliable since PowerMock 2.0. 
  
  There's one test executor for TestNG which requires version 5.11+ depending on which version of PowerMock you use.
 
 ```
-   Node: Since PowerMock 2.0 Supporting jUnit 3 will be dropped
+   Node: Since PowerMock 2.0 Supporting jUnit 3 has been removed.
 ```
 
 ## Writing tests ##
