@@ -1,12 +1,12 @@
-# Getting Started #
+Â# Getting Started #
 
 ## API's ##
 PowerMock consists of two extension API's.
 
 One for [EasyMock](EasyMock) and one for [Mockito](Mockito). To use PowerMock you need to depend on one of these API's as well as a test framework.
- 
- Currently PowerMock supports JUnit and [TestNG](TestNG). There are three different JUnit test executors available, one for JUnit 4.4-4.12, one for JUnit 4.0-4.3. The test executor for JUnit 3 is not avaliable since PowerMock 2.0. 
- 
+
+ Currently PowerMock supports JUnit and [TestNG](TestNG). There are three different JUnit test executors available, one for JUnit 4.4-4.12, one for JUnit 4.0-4.3. The test executor for JUnit 3 is not avaliable since PowerMock 2.0.
+
  There's one test executor for TestNG which requires version 5.11+ depending on which version of PowerMock you use.
 
 ```
@@ -42,18 +42,18 @@ public class YourTestCase {
 ### EasyMock
 
 JUnit:
-Download the [EasyMock](https://bintray.com/powermock/generic/download_file?file_path=distributions%2Fpowermock-easymock-junit-1.7.1.zip) zip-file with PowerMock and all its dependencies and add those to your project.
+Download the [EasyMock](https://dl.bintray.com/powermock/generic/distributions/powermock-easymock-junit-2.0.2.zip) zip-file with PowerMock and all its dependencies and add those to your project.
 
 TestNG:
-Download the [EasyMock](https://bintray.com/powermock/generic/download_file?file_path=distributions%2Fpowermock-easymock-testng-1.7.1.zip) zip-file with PowerMock and all its dependencies and add those to your project.
+Download the [EasyMock](https://dl.bintray.com/powermock/generic/distributions/powermock-easymock-testng-2.0.2.zip) zip-file with PowerMock and all its dependencies and add those to your project.
 
 ### Mockito
 
 JUnit:
-Download the [Mockito](https://bintray.com/powermock/generic/download_file?file_path=distributions%2Fpowermock-mockito-junit-1.7.1.zip) zip-file with PowerMock and all its dependencies and add those to your project.
+Download the [Mockito](https://dl.bintray.com/powermock/generic/distributions/powermock-mockito2-junit-2.0.2.zip) zip-file with PowerMock and all its dependencies and add those to your project.
 
 TestNG:
-Download the [Mockito](https://bintray.com/powermock/generic/download_file?file_path=distributions%2Fpowermock-mockito-testng-1.7.1.zip) zip-file with PowerMock and all its dependencies and add those to your project.
+Download the [Mockito](https://dl.bintray.com/powermock/generic/distributions/powermock-mockito2-testng-2.0.2.zip) zip-file with PowerMock and all its dependencies and add those to your project.
 ## Need to combine PowerMock with another JUnit runner?
   * First try the [JUnit Delegation Runner](JUnit_Delegating_Runner) and if that doesn't work then try the [PowerMockRule](PowerMockRule) or [PowerMock Java Agent](PowerMockAgent).
 

@@ -30,17 +30,14 @@ All usages require `@RunWith(PowerMockRunner.class)` and `@PrepareForTest` annot
 
 ## Supported versions ##
 
-**Note that Mockito2 support is currently experimental**
-
+PowerMock version 2.0.0 and upper has support of Mockito 2.
 PowerMock version 1.7.0 and upper has experimental support of Mockito 2.
 
-A lot of issues are not resolved still. PowerMock uses internal Mockito API, but at least it possible to use both mocking framework together. 
-
-PowerMock team working on full Mockito 2 with Mockito team. ([#726](https://github.com/powermock/powermock/issues/726), [#mockito/1110](https://github.com/mockito/mockito/issues/1110))  
-
+A lot of issues are not resolved still. PowerMock uses internal Mockito API, but at least it possible to use both mocking framework together.
 
 <table>
 <tr><th align='left'> <b><u>Mockito</u></b></th><th align='left'><b><u>PowerMock</u></b></th></tr>
+<tr><td>2.8.9+</td><td>2.x</td></tr>
 <tr><td>2.8.0-2.8.9</td><td>1.7.x</td></tr>
 <tr><td>2.7.5</td><td>1.7.0RC4</td></tr>
 <tr><td>2.4.0</td><td>1.7.0RC2</td></tr>
@@ -61,31 +58,31 @@ PowerMock team working on full Mockito 2 with Mockito team. ([#726](https://gith
 ### JUnit ###
   * [Mockito JUnit Maven setup](Mockito-Maven)
   * [Mockito2 JUnit Maven setup](Mockito-2-Maven)
-  
+
 ### TestNG ###
   * [Mockito TestNG Maven setup](Mockito-2-Maven#TestNG)
   * [Mockito2 TestNG Maven setup](Mockito-2-Maven#TestNG)
-  
+
 
 ## Usage ##
 In the examples below we don't use static imports for the method in the Mockito or PowerMockito API for better understanding of where the methods are located. However we strongly encourage you to statically import the methods in your real test cases for improved readability.
 
-Notes: Mockito team added ability to mock [mocking of final classes/methods](https://github.com/mockito/mockito/wiki/What%27s-new-in-Mockito-2#mock-the-unmockable-opt-in-mocking-of-final-classesmethods) in  Mockito 2.1.0. PowerMock support this feature since PowerMock 1.7.0 (tested with Mockito 2.8.9). The feature can be enable with using [PowerMock Configuration](#mockito-mock-maker-inline). If you use Mockito 2, it is recommended to use Mockito for mocking final methods/classes. 
+Notes: Mockito team added ability to mock [mocking of final classes/methods](https://github.com/mockito/mockito/wiki/What%27s-new-in-Mockito-2#mock-the-unmockable-opt-in-mocking-of-final-classesmethods) in  Mockito 2.1.0. PowerMock support this feature since PowerMock 1.7.0 (tested with Mockito 2.8.9). The feature can be enable with using [PowerMock Configuration](#mockito-mock-maker-inline). If you use Mockito 2, it is recommended to use Mockito for mocking final methods/classes.
 
 ### Mocking Static Method ###
 How to mock and stub:
 1. Add `@PrepareForTest` at class level.
-  
+
   ```java
   @PrepareForTest(Static.class) // Static.class contains static methods
   ```
 1. Call `PowerMockito.mockStatic()` to mock a static class (use `PowerMockito.spy(class)` to mock a specific method):
-  
+
   ```java
   PowerMockito.mockStatic(Static.class);
   ```
 1. Just use Mockito.when() to setup your expectation:
-  
+
   ```java
   Mockito.when(Static.firstStaticMethod(param)).thenReturn(value);
   ```
@@ -161,15 +158,15 @@ public class YourTestCase {
         Static.firstStaticMethod(param);
 
 
-        // IMPORTANT: You need to call verifyStatic(Class) per method verification, 
+        // IMPORTANT: You need to call verifyStatic(Class) per method verification,
         // so call verifyStatic(Class) again
         PowerMockito.verifyStatic(Static.class); // default times is once
-        // Again call the static method which is being verified 
+        // Again call the static method which is being verified
         Static.secondStaticMethod();
 
         // Again, remember to call verifyStatic(Class)
         PowerMockito.verifyStatic(Static.class, Mockito.never());
-        // And again call the static method. 
+        // And again call the static method.
         Static.thirdStaticMethod();
     }
 }
@@ -225,7 +222,7 @@ public class XTest {
 
                 X x = new X();
                 x.y(); // y is the method doing "new MyClass()"
-               
+
                 ..
         }
 }
@@ -298,23 +295,23 @@ public class YourTestCase {
 Feature available as of PowerMock 1.7.0
 ```
 
-The Mockito team added the support for [mocking of final classes/methods](https://github.com/mockito/mockito/wiki/What%27s-new-in-Mockito-2#mock-the-unmockable-opt-in-mocking-of-final-classesmethods) in Mockito 2.1.0. This feature can be enabled in PowerMock by adding the following file 
-`src/test/resources/mockito-extensions/org.mockito.plugins.MockMaker` containing a single line: 
+The Mockito team added the support for [mocking of final classes/methods](https://github.com/mockito/mockito/wiki/What%27s-new-in-Mockito-2#mock-the-unmockable-opt-in-mocking-of-final-classesmethods) in Mockito 2.1.0. This feature can be enabled in PowerMock by adding the following file
+`src/test/resources/mockito-extensions/org.mockito.plugins.MockMaker` containing a single line:
 
 ```
 mock-maker-inline
 ```
 
 PowerMock implements its own `MockMaker` which leads to incompatibility with Mockito `mock-maker-inline`, even if PowerMock is just added as a dependency and not used. If two `org.mockito.plugins.MockMaker` exist in path then any only one can be used, which one is undetermined.
-  
-PowerMock can however delegate calls to another `MockMaker`, and for then tests are run without PowerMock. 
+
+PowerMock can however delegate calls to another `MockMaker`, and for then tests are run without PowerMock.
 Since PowerMock 1.7.0 this can be configured with using the [PowerMock Configuration](PowerMock-Configuration).
- 
+
 The `MockMaker` can be configured by creating the file `org/powermock/extensions/configuration.properties` and setting:
- 
+
 ```properties
 mockito.mock-maker-class=mock-maker-inline
-``` 
+```
 
 Example of using Mockito `mock-maker-inline` with PowerMock:
 https://github.com/powermock/powermock-examples-maven/tree/master/mockito2

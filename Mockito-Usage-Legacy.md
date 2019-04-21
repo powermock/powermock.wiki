@@ -11,24 +11,24 @@ All usages require `@RunWith(PowerMockRunner.class)` and `@PrepareForTest` annot
 ## Mocking Static Method ##
 How to mock and stub:
 1. Add `@PrepareForTest` at class level.
-  
+
   ```java
   @PrepareForTest(Static.class); // Static.class contains static methods
   ```
 1. Call `PowerMockito.mockStatic()` to mock a static class (use `PoweMockito.mockStaticPartial(class, method)` to mock a specific method):
-  
+
   ```java
   PowerMockito.mockStatic(Static.class);
   ```
 1. Just use Mockito.when() to setup your expectation:
-  
+
   ```java
   Mockito.when(Static.firstStaticMethod(param)).thenReturn(value);
   ```
 
 ### How to verify behavior ###
 1. Call `PowerMockito.verifyStatic() `to start verifying behavior (Important: You need to call `verifyStatic()` per method verification):
-  
+
   ```java
   PowerMockito.verifyStatic(Static.class);
   ```
@@ -92,7 +92,7 @@ You can use PowerMock to partially mock a method which must be non-final.
 
 ### How to mock and stub ###
 1. Use PowerMockito.mockPartial(): (You can also use Annotation `@Mock("methodToMock")` or `PowerMockito.mock()` for a method with specific parameters)
-  
+
   ```java
   PartialMockClass mockObj = PowerMockito.mockPartial(PartialMockClass.class, "methodToMock");
   ```

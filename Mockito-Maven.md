@@ -1,7 +1,7 @@
 # Maven setup for the Mockito 1.x #
 
 ```
-    Warning: Supporting Mockito 1 will be dropped in PowerMock 2. 
+    Warning: Supporting Mockito 1 will be dropped in PowerMock 2.
 ```
 
 ## JUnit ##
@@ -12,7 +12,7 @@ Add the following to your pom.xml if you're using JUnit 4.4 or above:
 
 ```xml
 <properties>
-    <powermock.version>1.7.1</powermock.version>
+    <powermock.version>2.0.2</powermock.version>
 </properties>
 <dependencies>
    <dependency>
@@ -36,7 +36,7 @@ Add the following to your pom.xml if you're using JUnit 4.0-4.3:
 
 ```xml
 <properties>
-    <powermock.version>1.7.1</powermock.version>
+    <powermock.version>2.0.2</powermock.version>
 </properties>
 <dependencies>
    <dependency>
@@ -56,7 +56,7 @@ Add the following to your pom.xml if you're using JUnit 4.0-4.3:
 
 ### JUnit 3 (deprecated) ###
 
-Add the following to your pom.xml if you're using JUnit 3 
+Add the following to your pom.xml if you're using JUnit 3
 
 ```
    Node: Since PowerMock 2.0 Supporting jUnit 3 will be dropped
@@ -86,7 +86,7 @@ Add the following to your pom.xml if you're using JUnit 3
 
 ```xml
 <properties>
-    <powermock.version>1.7.1</powermock.version>
+    <powermock.version>2.0.2</powermock.version>
 </properties>
 <dependencies>
    <dependency>

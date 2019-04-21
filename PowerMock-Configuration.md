@@ -9,14 +9,14 @@ As of version of 1.7.0 it's possible to globally configure PowerMock. This confi
 ```
 org/powermock/extensions/configuration.properties
 ```
-    
+
 ## Global @PowerMockIgnore ##
 
-By default PowerMock loads all classes with its [MockClassLoader](http://www.javadoc.io/doc/org.powermock/powermock-core/1.7.1). The classloader loads and modified all classes except:
+By default PowerMock loads all classes with its [MockClassLoader](http://www.javadoc.io/doc/org.powermock/powermock-core/2.0.0). The classloader loads and modified all classes except:
 * system classes. They are deferred to system classloader
 * classes located in packages that are specified as ignored.
 
-Before 1.7.0 the only one way to ignore a package was to use the [@PowerMockIgnore](http://www.javadoc.io/doc/org.powermock/powermock-core/1.7.1) annotation:
+Before 1.7.0 the only one way to ignore a package was to use the [@PowerMockIgnore](http://www.javadoc.io/doc/org.powermock/powermock-core/2.0.0) annotation:
 
 ```java
  @PowerMockIgnore("org.myproject.*")
@@ -44,11 +44,11 @@ powermock.global-ignore="org.myproject.*","org.3rdpatproject.SomeClass"
 [Example](https://github.com/powermock/powermock-examples-maven/tree/master/global-ignore) of using PowerMock Configuration for global `@PowerMockIgnore`.
 
 ## Mockito mock-maker-inline ##
-  
+
 PowerMock can delegate calls to another `MockMaker`, these tests are run without PowerMock. This can be configured by adding the following property to configuration file:
- 
+
 ```properties
 mockito.mock-maker-class=mock-maker-inline
-``` 
+```
 
 [Example](https://github.com/powermock/powermock-examples-maven/tree/master/mockito2) of using Mockito `mock-maker-inline` with PowerMock

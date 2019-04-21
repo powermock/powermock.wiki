@@ -24,13 +24,13 @@ You need to depend on these projects:
 <dependency>
   <groupId>org.powermock</groupId>
   <artifactId>powermock-module-junit4-rule</artifactId>
-  <version>1.7.1</version>
+  <version>2.0.2</version>
   <scope>test</scope>
 </dependency>
 <dependency>
   <groupId>org.powermock</groupId>
   <artifactId>powermock-classloading-xstream</artifactId>
-  <version>1.7.1</version>
+  <version>2.0.2</version>
   <scope>test</scope>
 </dependency>
 ```
@@ -41,7 +41,7 @@ You can also replace `powermock-classloading-xstream` with an Objenesis version:
 <dependency>
   <groupId>org.powermock</groupId>
   <artifactId>powermock-classloading-objenesis</artifactId>
-  <version>1.7.1</version>
+  <version>2.0.2</version>
   <scope>test</scope>
 </dependency>
 ```
@@ -52,10 +52,10 @@ However this version is not as stable as the xstream version but it does not req
 
 ## Using PowerMockRule without Maven
 
-You need to download <a href='http://repo1.maven.org/maven2/org/powermock/powermock-module-junit4-rule/1.7.1/powermock-module-junit4-rule-1.7.1.jar'>powermock-module-junit4-rule</a>, <a href='http://repo1.maven.org/maven2/org/powermock/powermock-classloading-base/1.7.1/powermock-classloading-base-1.7.1.jar'>powermock-classloading-base</a> and one of<br>
-<a href='http://repo1.maven.org/maven2/org/powermock/powermock-classloading-xstream/1.7.1/powermock-classloading-xstream-1.7.1.jar'>powermock-classloading-xstream</a> or <a href='http://repo1.maven.org/maven2/org/powermock/powermock-classloading-objenesis/1.7.1/powermock-classloading-objenesis-1.7.1.jar'>powermock-classloading-objenesis</a> and put it in your classpath.<br>
+You need to download <a href='http://repo1.maven.org/maven2/org/powermock/powermock-module-junit4-rule/2.0.2/powermock-module-junit4-rule-2.0.2.jar'>powermock-module-junit4-rule</a>, <a href='http://repo1.maven.org/maven2/org/powermock/powermock-classloading-base/2.0.2/powermock-classloading-base-2.0.2.jar'>powermock-classloading-base</a> and one of<br>
+<a href='http://repo1.maven.org/maven2/org/powermock/powermock-classloading-xstream/2.0.2/powermock-classloading-xstream-2.0.2.jar'>powermock-classloading-xstream</a> or <a href='http://repo1.maven.org/maven2/org/powermock/powermock-classloading-objenesis/2.0.2/powermock-classloading-objenesis-2.0.2.jar'>powermock-classloading-objenesis</a> and put it in your classpath.<br>
 
 ## References ##
 
-* [Mockito Examples](https://github.com/powermock/powermock/tree/master/tests/mockito/junit4-rule-xstream/src/test/java/samples/powermockito/junit4/rule/xstream) 
+* [Mockito Examples](https://github.com/powermock/powermock/tree/master/tests/mockito/junit4-rule-xstream/src/test/java/samples/powermockito/junit4/rule/xstream)
 * Spring Integration Test with PowerMock and Mockito [example](https://github.com/jayway/powermock/tree/master/examples/spring-mockito).
