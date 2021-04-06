@@ -99,7 +99,7 @@ parameter:
 -javaagent: <jarpath>/powermock-module-javaagent-2.0.2.jar
 ```
 
-Next must also make sure to put powermock-module-javaagent-2.0.2.jar
+Next you must also make sure to put powermock-module-javaagent-2.0.2.jar
 in the Run Configuration's classpath, _before the
 default classpath_ (this is to ensure the agent loads before junit).
 
